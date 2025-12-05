@@ -54,108 +54,227 @@ export const DEFAULT_COMPANY_SETTINGS: CompanySettings = {
 };
 
 export const DEFAULT_MATERIALS: Material[] = [
-  // Flooring
+  // ========== FLOORING ==========
   { id: 'm1', category: 'flooring', name: 'Laminate Flooring - Oak Effect', unit: 'm²', costPrice: 18, sellPrice: 24, wasteFactor: 10, isActive: true, purchaseUnit: 'box', coveragePerPack: 2.2 },
-  { id: 'm2', category: 'flooring', name: 'Laminate Underlay', unit: 'm²', costPrice: 3, sellPrice: 5, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 15 },
+  { id: 'm2', category: 'flooring', name: 'Laminate Underlay 5mm', unit: 'm²', costPrice: 3, sellPrice: 5, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 15 },
   { id: 'm3', category: 'flooring', name: 'LVT Click Flooring', unit: 'm²', costPrice: 28, sellPrice: 38, wasteFactor: 8, isActive: true, purchaseUnit: 'box', coveragePerPack: 2.0 },
   { id: 'm4', category: 'flooring', name: 'Porcelain Floor Tile 600x600', unit: 'm²', costPrice: 32, sellPrice: 45, wasteFactor: 10, isActive: true, purchaseUnit: 'box', coveragePerPack: 1.44 },
   { id: 'm5', category: 'flooring', name: 'Skirting Board MDF Primed', unit: 'linear m', costPrice: 4, sellPrice: 7, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 4.2 },
-  { id: 'm5a', category: 'flooring', name: 'Hardwood Flooring - Engineered Oak', unit: 'm²', costPrice: 45, sellPrice: 65, wasteFactor: 8, isActive: true, purchaseUnit: 'box', coveragePerPack: 2.1 },
+  { id: 'm5a', category: 'flooring', name: 'Engineered Oak Flooring', unit: 'm²', costPrice: 45, sellPrice: 65, wasteFactor: 8, isActive: true, purchaseUnit: 'box', coveragePerPack: 2.1 },
   { id: 'm5b', category: 'flooring', name: 'Carpet Premium', unit: 'm²', costPrice: 22, sellPrice: 35, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 25 },
-  { id: 'm5c', category: 'flooring', name: 'Floor Levelling Compound', unit: 'bag', costPrice: 18, sellPrice: 28, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 3 },
+  { id: 'm5c', category: 'flooring', name: 'Floor Levelling Compound 25kg', unit: 'bag', costPrice: 18, sellPrice: 28, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 3 },
+  { id: 'm5d', category: 'flooring', name: 'Solid Oak Flooring', unit: 'm²', costPrice: 65, sellPrice: 90, wasteFactor: 10, isActive: true, purchaseUnit: 'box', coveragePerPack: 1.8 },
+  { id: 'm5e', category: 'flooring', name: 'Herringbone Parquet', unit: 'm²', costPrice: 55, sellPrice: 78, wasteFactor: 12, isActive: true, purchaseUnit: 'box', coveragePerPack: 1.5 },
+  { id: 'm5f', category: 'flooring', name: 'Vinyl Sheet Flooring', unit: 'm²', costPrice: 12, sellPrice: 20, wasteFactor: 8, isActive: true, purchaseUnit: 'roll', coveragePerPack: 30 },
+  { id: 'm5g', category: 'flooring', name: 'Threshold Strip Aluminium', unit: 'piece', costPrice: 8, sellPrice: 15, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm5h', category: 'flooring', name: 'Floor Adhesive 15kg', unit: 'tub', costPrice: 25, sellPrice: 40, wasteFactor: 0, isActive: true, purchaseUnit: 'tub', coveragePerPack: 1 },
   
-  // Paint
-  { id: 'm6', category: 'paint', name: 'Dulux Trade Emulsion White', unit: 'litre', costPrice: 8, sellPrice: 12, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 50 },
-  { id: 'm7', category: 'paint', name: 'Dulux Trade Satinwood', unit: 'litre', costPrice: 12, sellPrice: 18, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 30 },
-  { id: 'm7a', category: 'paint', name: 'Primer/Undercoat', unit: 'litre', costPrice: 10, sellPrice: 15, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 40 },
-  { id: 'm7b', category: 'paint', name: 'Exterior Masonry Paint', unit: 'litre', costPrice: 14, sellPrice: 22, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 30 },
-  { id: 'm7c', category: 'paint', name: 'Wood Stain/Varnish', unit: 'litre', costPrice: 16, sellPrice: 24, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 25 },
-  { id: 'm7d', category: 'paint', name: 'Anti-Mould Paint', unit: 'litre', costPrice: 18, sellPrice: 28, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 30 },
+  // ========== PAINT ==========
+  { id: 'm6', category: 'paint', name: 'Dulux Trade Emulsion White 10L', unit: 'tin', costPrice: 45, sellPrice: 65, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 100 },
+  { id: 'm7', category: 'paint', name: 'Dulux Trade Satinwood 5L', unit: 'tin', costPrice: 48, sellPrice: 70, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 60 },
+  { id: 'm7a', category: 'paint', name: 'Primer/Undercoat 5L', unit: 'tin', costPrice: 35, sellPrice: 52, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 65 },
+  { id: 'm7b', category: 'paint', name: 'Exterior Masonry Paint 10L', unit: 'tin', costPrice: 55, sellPrice: 80, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 50 },
+  { id: 'm7c', category: 'paint', name: 'Wood Stain/Varnish 2.5L', unit: 'tin', costPrice: 28, sellPrice: 42, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 30 },
+  { id: 'm7d', category: 'paint', name: 'Anti-Mould Paint 5L', unit: 'tin', costPrice: 38, sellPrice: 58, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 40 },
+  { id: 'm7e', category: 'paint', name: 'Fleetwood Weatherclad 10L', unit: 'tin', costPrice: 75, sellPrice: 105, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 45 },
+  { id: 'm7f', category: 'paint', name: 'Zinsser BIN Primer 5L', unit: 'tin', costPrice: 65, sellPrice: 95, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 50 },
+  { id: 'm7g', category: 'paint', name: 'Farrow & Ball Estate Emulsion 5L', unit: 'tin', costPrice: 95, sellPrice: 130, wasteFactor: 0, isActive: true, purchaseUnit: 'tin', coveragePerPack: 60 },
+  { id: 'm7h', category: 'paint', name: 'Polyfilla Ready Mixed 1kg', unit: 'tub', costPrice: 8, sellPrice: 14, wasteFactor: 0, isActive: true, purchaseUnit: 'tub', coveragePerPack: 1 },
+  { id: 'm7i', category: 'paint', name: 'Decorators Caulk 310ml', unit: 'tube', costPrice: 3, sellPrice: 6, wasteFactor: 0, isActive: true, purchaseUnit: 'tube', coveragePerPack: 1 },
+  { id: 'm7j', category: 'paint', name: 'Sandpaper Assorted Pack', unit: 'pack', costPrice: 8, sellPrice: 14, wasteFactor: 0, isActive: true, purchaseUnit: 'pack', coveragePerPack: 1 },
   
-  // Electrical
-  { id: 'm8', category: 'electrical', name: 'LED Downlight Dimmable', unit: 'piece', costPrice: 12, sellPrice: 22, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  // ========== ELECTRICAL ==========
+  { id: 'm8', category: 'electrical', name: 'LED Downlight Dimmable 6W', unit: 'piece', costPrice: 12, sellPrice: 22, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
   { id: 'm9', category: 'electrical', name: 'Double Socket White', unit: 'piece', costPrice: 4, sellPrice: 8, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm10', category: 'electrical', name: 'Dimmer Switch', unit: 'piece', costPrice: 15, sellPrice: 25, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm10a', category: 'electrical', name: 'USB Socket', unit: 'piece', costPrice: 12, sellPrice: 22, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm10b', category: 'electrical', name: 'Smart Light Switch', unit: 'piece', costPrice: 35, sellPrice: 55, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm10c', category: 'electrical', name: 'Consumer Unit (10-way)', unit: 'piece', costPrice: 85, sellPrice: 140, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm10d', category: 'electrical', name: 'Smoke Detector Wired', unit: 'piece', costPrice: 18, sellPrice: 32, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm10e', category: 'electrical', name: 'Extractor Fan', unit: 'piece', costPrice: 35, sellPrice: 55, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10', category: 'electrical', name: 'Dimmer Switch LED Compatible', unit: 'piece', costPrice: 18, sellPrice: 32, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10a', category: 'electrical', name: 'USB Socket Double', unit: 'piece', costPrice: 14, sellPrice: 26, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10b', category: 'electrical', name: 'Smart Light Switch WiFi', unit: 'piece', costPrice: 35, sellPrice: 55, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10c', category: 'electrical', name: 'Consumer Unit 12-way', unit: 'piece', costPrice: 95, sellPrice: 155, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10d', category: 'electrical', name: 'Smoke Detector Mains Wired', unit: 'piece', costPrice: 22, sellPrice: 38, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10e', category: 'electrical', name: 'Extractor Fan 100mm', unit: 'piece', costPrice: 38, sellPrice: 62, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10f', category: 'electrical', name: 'Twin & Earth Cable 2.5mm 50m', unit: 'roll', costPrice: 55, sellPrice: 85, wasteFactor: 0, isActive: true, purchaseUnit: 'roll', coveragePerPack: 50 },
+  { id: 'm10g', category: 'electrical', name: 'Outdoor Security Light PIR', unit: 'piece', costPrice: 28, sellPrice: 48, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10h', category: 'electrical', name: 'EV Charger 7kW', unit: 'piece', costPrice: 450, sellPrice: 680, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10i', category: 'electrical', name: 'Carbon Monoxide Detector', unit: 'piece', costPrice: 25, sellPrice: 42, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm10j', category: 'electrical', name: 'Fused Spur Connection Unit', unit: 'piece', costPrice: 6, sellPrice: 12, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
   
-  // Tile
-  { id: 'm11', category: 'tile', name: 'Wall Tile Ceramic White', unit: 'm²', costPrice: 18, sellPrice: 28, wasteFactor: 10, isActive: true, purchaseUnit: 'box', coveragePerPack: 1.0 },
-  { id: 'm12', category: 'tile', name: 'Tile Adhesive Flexible', unit: 'bag', costPrice: 12, sellPrice: 18, wasteFactor: 5, isActive: true, purchaseUnit: 'bag', coveragePerPack: 5 },
-  { id: 'm12a', category: 'tile', name: 'Tile Grout', unit: 'bag', costPrice: 8, sellPrice: 14, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 8 },
-  { id: 'm12b', category: 'tile', name: 'Mosaic Tiles', unit: 'm²', costPrice: 35, sellPrice: 55, wasteFactor: 10, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 0.09 },
-  { id: 'm12c', category: 'tile', name: 'Tile Backer Board', unit: 'm²', costPrice: 12, sellPrice: 20, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
+  // ========== TILE ==========
+  { id: 'm11', category: 'tile', name: 'Ceramic Wall Tile White 200x250', unit: 'm²', costPrice: 18, sellPrice: 28, wasteFactor: 10, isActive: true, purchaseUnit: 'box', coveragePerPack: 1.0 },
+  { id: 'm12', category: 'tile', name: 'Tile Adhesive Flexible 20kg', unit: 'bag', costPrice: 14, sellPrice: 22, wasteFactor: 5, isActive: true, purchaseUnit: 'bag', coveragePerPack: 5 },
+  { id: 'm12a', category: 'tile', name: 'Tile Grout 5kg', unit: 'bag', costPrice: 10, sellPrice: 18, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 8 },
+  { id: 'm12b', category: 'tile', name: 'Glass Mosaic Tiles', unit: 'm²', costPrice: 45, sellPrice: 68, wasteFactor: 10, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 0.09 },
+  { id: 'm12c', category: 'tile', name: 'Tile Backer Board 1200x800', unit: 'm²', costPrice: 14, sellPrice: 24, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 0.96 },
+  { id: 'm12d', category: 'tile', name: 'Metro Tile White 100x200', unit: 'm²', costPrice: 22, sellPrice: 35, wasteFactor: 10, isActive: true, purchaseUnit: 'box', coveragePerPack: 1.0 },
+  { id: 'm12e', category: 'tile', name: 'Large Format Porcelain 1200x600', unit: 'm²', costPrice: 48, sellPrice: 72, wasteFactor: 12, isActive: true, purchaseUnit: 'box', coveragePerPack: 1.44 },
+  { id: 'm12f', category: 'tile', name: 'Natural Stone Tile', unit: 'm²', costPrice: 65, sellPrice: 95, wasteFactor: 15, isActive: true, purchaseUnit: 'box', coveragePerPack: 1.0 },
+  { id: 'm12g', category: 'tile', name: 'Tile Trim Chrome 2.5m', unit: 'length', costPrice: 8, sellPrice: 15, wasteFactor: 0, isActive: true, purchaseUnit: 'length', coveragePerPack: 2.5 },
+  { id: 'm12h', category: 'tile', name: 'Silicone Sealant 310ml', unit: 'tube', costPrice: 6, sellPrice: 12, wasteFactor: 0, isActive: true, purchaseUnit: 'tube', coveragePerPack: 1 },
+  { id: 'm12i', category: 'tile', name: 'Tanking Membrane 5L', unit: 'tub', costPrice: 45, sellPrice: 72, wasteFactor: 0, isActive: true, purchaseUnit: 'tub', coveragePerPack: 1 },
   
-  // External
-  { id: 'm13', category: 'external', name: 'Porcelain Paving 600x600', unit: 'm²', costPrice: 45, sellPrice: 65, wasteFactor: 8, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 18 },
-  { id: 'm14', category: 'external', name: 'Composite Decking', unit: 'm²', costPrice: 55, sellPrice: 75, wasteFactor: 10, isActive: true, purchaseUnit: 'pack', coveragePerPack: 4.8 },
-  { id: 'm15', category: 'external', name: 'Artificial Grass Premium', unit: 'm²', costPrice: 22, sellPrice: 35, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 20 },
-  { id: 'm15a', category: 'external', name: 'Block Paving', unit: 'm²', costPrice: 25, sellPrice: 40, wasteFactor: 8, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 10 },
-  { id: 'm15b', category: 'external', name: 'Gravel/Aggregate', unit: 'tonne', costPrice: 45, sellPrice: 70, wasteFactor: 5, isActive: true, purchaseUnit: 'bag', coveragePerPack: 1 },
-  { id: 'm15c', category: 'external', name: 'Fencing Panel 6x6', unit: 'panel', costPrice: 35, sellPrice: 55, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm15d', category: 'external', name: 'Fence Post Concrete', unit: 'post', costPrice: 18, sellPrice: 30, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  // ========== EXTERNAL ==========
+  { id: 'm13', category: 'external', name: 'Porcelain Paving 600x600', unit: 'm²', costPrice: 48, sellPrice: 72, wasteFactor: 8, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 18 },
+  { id: 'm14', category: 'external', name: 'Composite Decking Board', unit: 'm²', costPrice: 58, sellPrice: 85, wasteFactor: 10, isActive: true, purchaseUnit: 'pack', coveragePerPack: 4.8 },
+  { id: 'm15', category: 'external', name: 'Artificial Grass Premium 35mm', unit: 'm²', costPrice: 24, sellPrice: 38, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 20 },
+  { id: 'm15a', category: 'external', name: 'Block Paving Standard', unit: 'm²', costPrice: 28, sellPrice: 45, wasteFactor: 8, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 10 },
+  { id: 'm15b', category: 'external', name: 'Decorative Gravel 25kg', unit: 'bag', costPrice: 6, sellPrice: 12, wasteFactor: 5, isActive: true, purchaseUnit: 'bag', coveragePerPack: 0.5 },
+  { id: 'm15c', category: 'external', name: 'Fencing Panel 1.8x1.8m', unit: 'panel', costPrice: 38, sellPrice: 62, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm15d', category: 'external', name: 'Fence Post Concrete 2.4m', unit: 'post', costPrice: 22, sellPrice: 38, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm15e', category: 'external', name: 'Indian Sandstone Paving', unit: 'm²', costPrice: 35, sellPrice: 55, wasteFactor: 10, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 15 },
+  { id: 'm15f', category: 'external', name: 'Concrete Kerb Stone', unit: 'linear m', costPrice: 8, sellPrice: 15, wasteFactor: 5, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm15g', category: 'external', name: 'Weed Membrane Heavy Duty', unit: 'm²', costPrice: 2, sellPrice: 4, wasteFactor: 10, isActive: true, purchaseUnit: 'roll', coveragePerPack: 50 },
+  { id: 'm15h', category: 'external', name: 'Sharp Sand 25kg', unit: 'bag', costPrice: 4, sellPrice: 8, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 1 },
+  { id: 'm15i', category: 'external', name: 'Postfix Rapid Set Concrete', unit: 'bag', costPrice: 8, sellPrice: 14, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 1 },
+  { id: 'm15j', category: 'external', name: 'Drainage Channel 1m', unit: 'piece', costPrice: 25, sellPrice: 42, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
   
-  // Plumbing
-  { id: 'm16', category: 'plumbing', name: 'Copper Pipe 15mm', unit: 'linear m', costPrice: 4, sellPrice: 8, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
-  { id: 'm17', category: 'plumbing', name: 'Plastic Waste Pipe 40mm', unit: 'linear m', costPrice: 3, sellPrice: 6, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
-  { id: 'm18', category: 'plumbing', name: 'Toilet Pan & Cistern', unit: 'piece', costPrice: 120, sellPrice: 200, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm19', category: 'plumbing', name: 'Basin & Pedestal', unit: 'piece', costPrice: 80, sellPrice: 140, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm20', category: 'plumbing', name: 'Bath Steel', unit: 'piece', costPrice: 150, sellPrice: 250, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm21', category: 'plumbing', name: 'Shower Tray 800x800', unit: 'piece', costPrice: 90, sellPrice: 150, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm22', category: 'plumbing', name: 'Thermostatic Shower Valve', unit: 'piece', costPrice: 85, sellPrice: 145, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm23', category: 'plumbing', name: 'Radiator 600x1000', unit: 'piece', costPrice: 65, sellPrice: 110, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm24', category: 'plumbing', name: 'TRV Valve Pair', unit: 'piece', costPrice: 18, sellPrice: 32, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  // ========== PLUMBING ==========
+  { id: 'm16', category: 'plumbing', name: 'Copper Pipe 15mm 3m', unit: 'length', costPrice: 12, sellPrice: 22, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
+  { id: 'm17', category: 'plumbing', name: 'Plastic Waste Pipe 40mm 3m', unit: 'length', costPrice: 8, sellPrice: 15, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
+  { id: 'm18', category: 'plumbing', name: 'Close Coupled Toilet', unit: 'piece', costPrice: 135, sellPrice: 220, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm19', category: 'plumbing', name: 'Pedestal Basin Standard', unit: 'piece', costPrice: 95, sellPrice: 160, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm20', category: 'plumbing', name: 'Steel Bath 1700mm', unit: 'piece', costPrice: 165, sellPrice: 280, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm21', category: 'plumbing', name: 'Shower Tray 900x900', unit: 'piece', costPrice: 105, sellPrice: 175, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm22', category: 'plumbing', name: 'Thermostatic Bar Mixer Shower', unit: 'piece', costPrice: 95, sellPrice: 165, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm23', category: 'plumbing', name: 'Panel Radiator 600x1000', unit: 'piece', costPrice: 75, sellPrice: 125, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm24', category: 'plumbing', name: 'TRV Valve Pair 15mm', unit: 'piece', costPrice: 22, sellPrice: 38, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm24a', category: 'plumbing', name: 'Wall Hung Toilet Frame', unit: 'piece', costPrice: 185, sellPrice: 295, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm24b', category: 'plumbing', name: 'Boiler Combination 30kW', unit: 'piece', costPrice: 850, sellPrice: 1350, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm24c', category: 'plumbing', name: 'Immersion Heater 3kW', unit: 'piece', costPrice: 45, sellPrice: 78, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm24d', category: 'plumbing', name: 'Water Tank 227L', unit: 'piece', costPrice: 145, sellPrice: 240, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm24e', category: 'plumbing', name: 'Expansion Vessel 24L', unit: 'piece', costPrice: 55, sellPrice: 92, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm24f', category: 'plumbing', name: 'Underfloor Heating Kit 10m²', unit: 'kit', costPrice: 185, sellPrice: 295, wasteFactor: 0, isActive: true, purchaseUnit: 'kit', coveragePerPack: 10 },
+  { id: 'm24g', category: 'plumbing', name: 'Basin Mixer Tap Chrome', unit: 'piece', costPrice: 48, sellPrice: 82, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm24h', category: 'plumbing', name: 'Shower Enclosure 900x900', unit: 'piece', costPrice: 195, sellPrice: 320, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
   
-  // Insulation
-  { id: 'm25', category: 'insulation', name: 'Cavity Wall Insulation', unit: 'm²', costPrice: 8, sellPrice: 15, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 10 },
-  { id: 'm26', category: 'insulation', name: 'Loft Insulation 200mm', unit: 'm²', costPrice: 5, sellPrice: 10, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 6 },
-  { id: 'm27', category: 'insulation', name: 'Kingspan Board 50mm', unit: 'm²', costPrice: 18, sellPrice: 30, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
-  { id: 'm28', category: 'insulation', name: 'Acoustic Insulation', unit: 'm²', costPrice: 12, sellPrice: 22, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 8 },
+  // ========== INSULATION ==========
+  { id: 'm25', category: 'insulation', name: 'Cavity Wall Insulation Roll', unit: 'm²', costPrice: 9, sellPrice: 16, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 10 },
+  { id: 'm26', category: 'insulation', name: 'Loft Insulation 200mm Roll', unit: 'm²', costPrice: 6, sellPrice: 11, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 6 },
+  { id: 'm27', category: 'insulation', name: 'Kingspan Kooltherm K8 50mm', unit: 'm²', costPrice: 22, sellPrice: 36, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
+  { id: 'm28', category: 'insulation', name: 'Acoustic Insulation 50mm', unit: 'm²', costPrice: 14, sellPrice: 25, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 8 },
+  { id: 'm28a', category: 'insulation', name: 'Kingspan Thermafloor TF70 50mm', unit: 'm²', costPrice: 18, sellPrice: 30, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
+  { id: 'm28b', category: 'insulation', name: 'External Wall Insulation EPS', unit: 'm²', costPrice: 28, sellPrice: 45, wasteFactor: 8, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 1.44 },
+  { id: 'm28c', category: 'insulation', name: 'Pipe Insulation Lagging 22mm', unit: 'linear m', costPrice: 2, sellPrice: 4, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 2 },
+  { id: 'm28d', category: 'insulation', name: 'Airtightness Membrane', unit: 'm²', costPrice: 3, sellPrice: 6, wasteFactor: 10, isActive: true, purchaseUnit: 'roll', coveragePerPack: 50 },
+  { id: 'm28e', category: 'insulation', name: 'DPM 1200 Gauge', unit: 'm²', costPrice: 1.5, sellPrice: 3, wasteFactor: 10, isActive: true, purchaseUnit: 'roll', coveragePerPack: 50 },
   
-  // Kitchen
-  { id: 'm29', category: 'kitchen', name: 'Base Unit 600mm', unit: 'piece', costPrice: 85, sellPrice: 140, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm30', category: 'kitchen', name: 'Wall Unit 600mm', unit: 'piece', costPrice: 65, sellPrice: 110, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm31', category: 'kitchen', name: 'Worktop Laminate per metre', unit: 'linear m', costPrice: 45, sellPrice: 75, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
-  { id: 'm32', category: 'kitchen', name: 'Sink & Mixer Tap', unit: 'piece', costPrice: 95, sellPrice: 160, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  // ========== KITCHEN ==========
+  { id: 'm29', category: 'kitchen', name: 'Base Unit 600mm White Gloss', unit: 'piece', costPrice: 95, sellPrice: 155, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm30', category: 'kitchen', name: 'Wall Unit 600mm White Gloss', unit: 'piece', costPrice: 72, sellPrice: 120, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm31', category: 'kitchen', name: 'Laminate Worktop 3m', unit: 'length', costPrice: 125, sellPrice: 195, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
+  { id: 'm32', category: 'kitchen', name: 'Stainless Steel Sink & Mixer', unit: 'piece', costPrice: 115, sellPrice: 185, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm32a', category: 'kitchen', name: 'Granite Worktop 3m', unit: 'length', costPrice: 450, sellPrice: 720, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
+  { id: 'm32b', category: 'kitchen', name: 'Quartz Worktop 3m', unit: 'length', costPrice: 520, sellPrice: 850, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
+  { id: 'm32c', category: 'kitchen', name: 'Tall Larder Unit 600mm', unit: 'piece', costPrice: 185, sellPrice: 295, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm32d', category: 'kitchen', name: 'Corner Base Unit 1000mm', unit: 'piece', costPrice: 165, sellPrice: 265, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm32e', category: 'kitchen', name: 'Soft Close Hinges (pair)', unit: 'pair', costPrice: 6, sellPrice: 12, wasteFactor: 0, isActive: true, purchaseUnit: 'pair', coveragePerPack: 1 },
+  { id: 'm32f', category: 'kitchen', name: 'Extractor Hood 600mm', unit: 'piece', costPrice: 145, sellPrice: 235, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
   
-  // Windows & Doors
-  { id: 'm33', category: 'windows', name: 'uPVC Window Standard', unit: 'piece', costPrice: 180, sellPrice: 300, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm34', category: 'windows', name: 'Internal Door Hollow', unit: 'piece', costPrice: 35, sellPrice: 60, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm35', category: 'windows', name: 'External Door Composite', unit: 'piece', costPrice: 350, sellPrice: 550, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm36', category: 'windows', name: 'Door Handle Set', unit: 'piece', costPrice: 12, sellPrice: 22, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
-  { id: 'm37', category: 'windows', name: 'Door Frame Set', unit: 'piece', costPrice: 28, sellPrice: 48, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  // ========== WINDOWS & DOORS ==========
+  { id: 'm33', category: 'windows', name: 'uPVC Window 1200x1200', unit: 'piece', costPrice: 195, sellPrice: 325, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm34', category: 'windows', name: 'Internal Door Hollow Core', unit: 'piece', costPrice: 42, sellPrice: 72, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm35', category: 'windows', name: 'Composite Front Door', unit: 'piece', costPrice: 420, sellPrice: 680, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm36', category: 'windows', name: 'Door Handle Set Chrome', unit: 'piece', costPrice: 15, sellPrice: 28, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37', category: 'windows', name: 'Door Lining Set Softwood', unit: 'piece', costPrice: 32, sellPrice: 55, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37a', category: 'windows', name: 'Aluclad Window 1200x1200', unit: 'piece', costPrice: 385, sellPrice: 620, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37b', category: 'windows', name: 'Velux Roof Window 780x980', unit: 'piece', costPrice: 395, sellPrice: 640, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37c', category: 'windows', name: 'Sliding Patio Door 2.4m', unit: 'piece', costPrice: 850, sellPrice: 1350, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37d', category: 'windows', name: 'Bifold Door 3m (3 panel)', unit: 'piece', costPrice: 1850, sellPrice: 2950, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37e', category: 'windows', name: 'Fire Door FD30', unit: 'piece', costPrice: 125, sellPrice: 205, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37f', category: 'windows', name: 'Architrave MDF Primed 2.1m', unit: 'length', costPrice: 6, sellPrice: 12, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 2.1 },
   
-  // Roofing
-  { id: 'm38', category: 'roofing', name: 'Roof Tile Concrete', unit: 'm²', costPrice: 15, sellPrice: 28, wasteFactor: 10, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 20 },
-  { id: 'm39', category: 'roofing', name: 'Roof Felt', unit: 'm²', costPrice: 4, sellPrice: 8, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 20 },
-  { id: 'm40', category: 'roofing', name: 'Gutter uPVC', unit: 'linear m', costPrice: 5, sellPrice: 10, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 4 },
-  { id: 'm41', category: 'roofing', name: 'Downpipe uPVC', unit: 'linear m', costPrice: 6, sellPrice: 12, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 2.5 },
-  { id: 'm42', category: 'roofing', name: 'Lead Flashing', unit: 'linear m', costPrice: 18, sellPrice: 32, wasteFactor: 10, isActive: true, purchaseUnit: 'roll', coveragePerPack: 3 },
+  // ========== ROOFING ==========
+  { id: 'm38', category: 'roofing', name: 'Concrete Roof Tile Marley', unit: 'm²', costPrice: 18, sellPrice: 32, wasteFactor: 10, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 20 },
+  { id: 'm39', category: 'roofing', name: 'Roofing Felt 1F Type', unit: 'm²', costPrice: 5, sellPrice: 10, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 20 },
+  { id: 'm40', category: 'roofing', name: 'Gutter Half Round uPVC', unit: 'linear m', costPrice: 6, sellPrice: 12, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 4 },
+  { id: 'm41', category: 'roofing', name: 'Downpipe Round uPVC 68mm', unit: 'linear m', costPrice: 7, sellPrice: 14, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 2.5 },
+  { id: 'm42', category: 'roofing', name: 'Lead Flashing Code 4', unit: 'linear m', costPrice: 22, sellPrice: 38, wasteFactor: 10, isActive: true, purchaseUnit: 'roll', coveragePerPack: 3 },
+  { id: 'm42a', category: 'roofing', name: 'Natural Slate 500x250', unit: 'm²', costPrice: 55, sellPrice: 88, wasteFactor: 12, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 20 },
+  { id: 'm42b', category: 'roofing', name: 'Breathable Roofing Membrane', unit: 'm²', costPrice: 2, sellPrice: 4, wasteFactor: 10, isActive: true, purchaseUnit: 'roll', coveragePerPack: 50 },
+  { id: 'm42c', category: 'roofing', name: 'Ridge Tile Concrete', unit: 'piece', costPrice: 8, sellPrice: 15, wasteFactor: 5, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm42d', category: 'roofing', name: 'Soffit Board uPVC 200mm', unit: 'linear m', costPrice: 8, sellPrice: 15, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 5 },
+  { id: 'm42e', category: 'roofing', name: 'Fascia Board uPVC 200mm', unit: 'linear m', costPrice: 10, sellPrice: 18, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 5 },
+  { id: 'm42f', category: 'roofing', name: 'EPDM Rubber Membrane', unit: 'm²', costPrice: 18, sellPrice: 32, wasteFactor: 10, isActive: true, purchaseUnit: 'roll', coveragePerPack: 15 },
+  { id: 'm42g', category: 'roofing', name: 'GRP Fibreglass Kit', unit: 'kit', costPrice: 145, sellPrice: 235, wasteFactor: 0, isActive: true, purchaseUnit: 'kit', coveragePerPack: 10 },
   
-  // General
-  { id: 'm43', category: 'general', name: 'Plasterboard Standard', unit: 'm²', costPrice: 4, sellPrice: 8, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
-  { id: 'm44', category: 'general', name: 'Plasterboard Moisture Resistant', unit: 'm²', costPrice: 6, sellPrice: 11, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
-  { id: 'm45', category: 'general', name: 'Skim Coat Plaster', unit: 'bag', costPrice: 8, sellPrice: 14, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 10 },
-  { id: 'm46', category: 'general', name: 'Metal Stud 50mm', unit: 'linear m', costPrice: 2, sellPrice: 4, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
-  { id: 'm47', category: 'general', name: 'Timber Stud 50x100', unit: 'linear m', costPrice: 3, sellPrice: 6, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 4.8 },
+  // ========== GENERAL / STRUCTURAL ==========
+  { id: 'm43', category: 'general', name: 'Plasterboard Standard 12.5mm', unit: 'm²', costPrice: 5, sellPrice: 9, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
+  { id: 'm44', category: 'general', name: 'Plasterboard Moisture Resistant', unit: 'm²', costPrice: 7, sellPrice: 13, wasteFactor: 5, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
+  { id: 'm45', category: 'general', name: 'Multi-Finish Plaster 25kg', unit: 'bag', costPrice: 9, sellPrice: 16, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 10 },
+  { id: 'm46', category: 'general', name: 'Metal Stud C50', unit: 'linear m', costPrice: 2.5, sellPrice: 5, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 3 },
+  { id: 'm47', category: 'general', name: 'Timber Stud CLS 50x100', unit: 'linear m', costPrice: 4, sellPrice: 8, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 4.8 },
+  { id: 'm47a', category: 'general', name: 'Concrete Block 440x215x100', unit: 'piece', costPrice: 1.8, sellPrice: 3.5, wasteFactor: 5, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm47b', category: 'general', name: 'Cement 25kg', unit: 'bag', costPrice: 6, sellPrice: 11, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 1 },
+  { id: 'm47c', category: 'general', name: 'Ready Mix Concrete (per m³)', unit: 'm³', costPrice: 95, sellPrice: 155, wasteFactor: 5, isActive: true, purchaseUnit: 'delivery', coveragePerPack: 1 },
+  { id: 'm47d', category: 'general', name: 'Steel RSJ 152x89mm', unit: 'linear m', costPrice: 85, sellPrice: 140, wasteFactor: 5, isActive: true, purchaseUnit: 'length', coveragePerPack: 1 },
+  { id: 'm47e', category: 'general', name: 'Catnic Lintel 1200mm', unit: 'piece', costPrice: 55, sellPrice: 92, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm47f', category: 'general', name: 'OSB3 Board 18mm', unit: 'm²', costPrice: 12, sellPrice: 22, wasteFactor: 8, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
+  { id: 'm47g', category: 'general', name: 'Marine Plywood 18mm', unit: 'm²', costPrice: 35, sellPrice: 58, wasteFactor: 8, isActive: true, purchaseUnit: 'sheet', coveragePerPack: 2.88 },
+  { id: 'm47h', category: 'general', name: 'Timber Joist 50x200', unit: 'linear m', costPrice: 8, sellPrice: 15, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 4.8 },
+  { id: 'm47i', category: 'general', name: 'Bonding Coat Plaster 25kg', unit: 'bag', costPrice: 8, sellPrice: 14, wasteFactor: 0, isActive: true, purchaseUnit: 'bag', coveragePerPack: 6 },
+  { id: 'm47j', category: 'general', name: 'Scrim Tape 50mm x 90m', unit: 'roll', costPrice: 4, sellPrice: 8, wasteFactor: 0, isActive: true, purchaseUnit: 'roll', coveragePerPack: 90 },
+  { id: 'm47k', category: 'general', name: 'Acro Prop 1.8-3.4m', unit: 'piece', costPrice: 45, sellPrice: 75, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  
+  // ========== HVAC ==========
+  { id: 'm48', category: 'hvac', name: 'Heat Pump Air Source 12kW', unit: 'piece', costPrice: 4500, sellPrice: 7200, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm48a', category: 'hvac', name: 'MVHR Unit (Whole House)', unit: 'piece', costPrice: 1850, sellPrice: 2950, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm48b', category: 'hvac', name: 'Ducting Insulated 150mm', unit: 'linear m', costPrice: 18, sellPrice: 32, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 1 },
+  { id: 'm48c', category: 'hvac', name: 'Air Vent Grille 150mm', unit: 'piece', costPrice: 12, sellPrice: 22, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm48d', category: 'hvac', name: 'Thermostat Smart WiFi', unit: 'piece', costPrice: 145, sellPrice: 235, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm48e', category: 'hvac', name: 'Zone Valve 22mm', unit: 'piece', costPrice: 42, sellPrice: 72, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
 ];
 
+// Labour roles based on Irish SEO (Sectoral Employment Order) rates 2024/2025
+// Cost rates reflect employer costs including PRSI, pension contributions
+// Sell rates include overhead and profit margins typical in Irish market
 export const DEFAULT_ROLES: Role[] = [
-  { id: 'r1', name: 'Carpenter', hourlyRateSell: 45, hourlyRateCost: 28 },
-  { id: 'r2', name: 'Tiler', hourlyRateSell: 50, hourlyRateCost: 32 },
-  { id: 'r3', name: 'Electrician', hourlyRateSell: 55, hourlyRateCost: 35 },
-  { id: 'r4', name: 'Painter', hourlyRateSell: 42, hourlyRateCost: 26 },
-  { id: 'r5', name: 'Plumber', hourlyRateSell: 55, hourlyRateCost: 35 },
-  { id: 'r6', name: 'General Labourer', hourlyRateSell: 35, hourlyRateCost: 22 },
-  { id: 'r7', name: 'Kitchen Fitter', hourlyRateSell: 50, hourlyRateCost: 32 },
-  { id: 'r8', name: 'Roofer', hourlyRateSell: 52, hourlyRateCost: 34 },
-  { id: 'r9', name: 'Window Fitter', hourlyRateSell: 48, hourlyRateCost: 30 },
-  { id: 'r10', name: 'Plasterer', hourlyRateSell: 48, hourlyRateCost: 30 },
-  { id: 'r11', name: 'Landscaper', hourlyRateSell: 40, hourlyRateCost: 25 },
-  { id: 'r12', name: 'HVAC Technician', hourlyRateSell: 58, hourlyRateCost: 38 },
+  // ========== CONSTRUCTION TRADES (SEO Category A - Craft Workers) ==========
+  { id: 'r1', name: 'Carpenter/Joiner', hourlyRateSell: 52, hourlyRateCost: 32 },
+  { id: 'r2', name: 'Tiler', hourlyRateSell: 55, hourlyRateCost: 34 },
+  { id: 'r3', name: 'Electrician (RECI Registered)', hourlyRateSell: 62, hourlyRateCost: 38 },
+  { id: 'r4', name: 'Painter & Decorator', hourlyRateSell: 48, hourlyRateCost: 30 },
+  { id: 'r5', name: 'Plumber (RGI Registered)', hourlyRateSell: 60, hourlyRateCost: 37 },
+  { id: 'r6', name: 'General Operative', hourlyRateSell: 38, hourlyRateCost: 24 },
+  { id: 'r7', name: 'Kitchen/Furniture Fitter', hourlyRateSell: 55, hourlyRateCost: 34 },
+  { id: 'r8', name: 'Roofer/Slater', hourlyRateSell: 58, hourlyRateCost: 36 },
+  { id: 'r9', name: 'Window/Door Installer', hourlyRateSell: 52, hourlyRateCost: 32 },
+  { id: 'r10', name: 'Plasterer', hourlyRateSell: 55, hourlyRateCost: 34 },
+  { id: 'r11', name: 'Landscaper/Groundworker', hourlyRateSell: 45, hourlyRateCost: 28 },
+  { id: 'r12', name: 'HVAC/Refrigeration Technician', hourlyRateSell: 65, hourlyRateCost: 40 },
+  
+  // ========== ADDITIONAL IRISH CONSTRUCTION TRADES ==========
+  { id: 'r13', name: 'Bricklayer/Blocklayer', hourlyRateSell: 55, hourlyRateCost: 34 },
+  { id: 'r14', name: 'Steel Fixer', hourlyRateSell: 52, hourlyRateCost: 32 },
+  { id: 'r15', name: 'Scaffolder (CSCS Card)', hourlyRateSell: 50, hourlyRateCost: 31 },
+  { id: 'r16', name: 'Dry Liner', hourlyRateSell: 52, hourlyRateCost: 32 },
+  { id: 'r17', name: 'Floor Layer', hourlyRateSell: 50, hourlyRateCost: 31 },
+  { id: 'r18', name: 'Stone Mason', hourlyRateSell: 58, hourlyRateCost: 36 },
+  { id: 'r19', name: 'Glazier', hourlyRateSell: 52, hourlyRateCost: 32 },
+  { id: 'r20', name: 'Bathroom Fitter', hourlyRateSell: 55, hourlyRateCost: 34 },
+  
+  // ========== SPECIALIST TRADES ==========
+  { id: 'r21', name: 'Gas Installer (RGI)', hourlyRateSell: 65, hourlyRateCost: 40 },
+  { id: 'r22', name: 'BER Assessor', hourlyRateSell: 70, hourlyRateCost: 42 },
+  { id: 'r23', name: 'Heat Pump Installer', hourlyRateSell: 68, hourlyRateCost: 42 },
+  { id: 'r24', name: 'Solar PV Installer', hourlyRateSell: 62, hourlyRateCost: 38 },
+  { id: 'r25', name: 'EV Charger Installer', hourlyRateSell: 60, hourlyRateCost: 37 },
+  { id: 'r26', name: 'Fire Alarm Technician', hourlyRateSell: 58, hourlyRateCost: 36 },
+  { id: 'r27', name: 'CCTV/Security Installer', hourlyRateSell: 55, hourlyRateCost: 34 },
+  { id: 'r28', name: 'Insulation Installer', hourlyRateSell: 48, hourlyRateCost: 30 },
+  
+  // ========== SUPERVISION & MANAGEMENT ==========
+  { id: 'r29', name: 'Site Foreman', hourlyRateSell: 58, hourlyRateCost: 36 },
+  { id: 'r30', name: 'Project Manager', hourlyRateSell: 75, hourlyRateCost: 48 },
+  { id: 'r31', name: 'Quantity Surveyor', hourlyRateSell: 80, hourlyRateCost: 52 },
+  
+  // ========== APPRENTICE/TRAINEE RATES ==========
+  { id: 'r32', name: 'Apprentice 1st Year', hourlyRateSell: 28, hourlyRateCost: 18 },
+  { id: 'r33', name: 'Apprentice 2nd Year', hourlyRateSell: 32, hourlyRateCost: 20 },
+  { id: 'r34', name: 'Apprentice 3rd Year', hourlyRateSell: 38, hourlyRateCost: 24 },
+  { id: 'r35', name: 'Apprentice 4th Year', hourlyRateSell: 45, hourlyRateCost: 28 },
+  
+  // ========== MACHINE OPERATORS ==========
+  { id: 'r36', name: 'Mini Digger Operator', hourlyRateSell: 55, hourlyRateCost: 34 },
+  { id: 'r37', name: 'Forklift Operator', hourlyRateSell: 48, hourlyRateCost: 30 },
+  { id: 'r38', name: 'Crane Operator', hourlyRateSell: 65, hourlyRateCost: 40 },
 ];
 
 export const DEFAULT_TASKS: Task[] = [
@@ -276,11 +395,14 @@ export const DEFAULT_TASKS: Task[] = [
   { id: 't88', name: 'Install door closer', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r1', unitRate: 65, linkedMaterials: [] },
   
   // ========== INSULATION ==========
-  { id: 't90', name: 'Install loft insulation', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.08, crewSize: 2, roleId: 'r6', unitRate: 12, linkedMaterials: ['m26'] },
-  { id: 't91', name: 'Install wall insulation (internal)', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r1', unitRate: 35, linkedMaterials: ['m27'] },
-  { id: 't92', name: 'Install floor insulation', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.20, crewSize: 2, roleId: 'r1', unitRate: 28, linkedMaterials: ['m27'] },
-  { id: 't93', name: 'Install acoustic insulation', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.15, crewSize: 2, roleId: 'r1', unitRate: 25, linkedMaterials: ['m28'] },
-  { id: 't94', name: 'Pipe insulation', category: 'insulation', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.05, crewSize: 1, roleId: 'r5', unitRate: 8, linkedMaterials: [] },
+  { id: 't90', name: 'Install loft insulation', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.08, crewSize: 2, roleId: 'r28', unitRate: 12, linkedMaterials: ['m26'] },
+  { id: 't91', name: 'Install wall insulation (internal)', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r28', unitRate: 35, linkedMaterials: ['m27'] },
+  { id: 't92', name: 'Install floor insulation', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.20, crewSize: 2, roleId: 'r28', unitRate: 28, linkedMaterials: ['m27'] },
+  { id: 't93', name: 'Install acoustic insulation', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.15, crewSize: 2, roleId: 'r28', unitRate: 25, linkedMaterials: ['m28'] },
+  { id: 't94', name: 'Pipe insulation', category: 'insulation', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.05, crewSize: 1, roleId: 'r5', unitRate: 8, linkedMaterials: ['m28c'] },
+  { id: 't95', name: 'External wall insulation (EWI)', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.45, crewSize: 2, roleId: 'r28', unitRate: 85, linkedMaterials: ['m28b'] },
+  { id: 't96', name: 'Install airtightness membrane', category: 'insulation', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.08, crewSize: 2, roleId: 'r28', unitRate: 12, linkedMaterials: ['m28d'] },
+  { id: 't97', name: 'Cavity wall insulation (blown)', category: 'insulation', unitType: 'm²', pricingMode: 'unit_rate', timePerUnit: 0.05, crewSize: 2, roleId: 'r28', unitRate: 18, linkedMaterials: ['m25'] },
   
   // ========== CARPENTRY ==========
   { id: 't100', name: 'Build stud wall', category: 'carpentry', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r1', unitRate: 55, linkedMaterials: ['m46', 'm43'] },
@@ -292,6 +414,7 @@ export const DEFAULT_TASKS: Task[] = [
   { id: 't106', name: 'Install dado rail', category: 'carpentry', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.15, crewSize: 1, roleId: 'r1', unitRate: 18, linkedMaterials: [] },
   { id: 't107', name: 'Build storage under stairs', category: 'carpentry', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 12.0, crewSize: 2, roleId: 'r1', unitRate: 950, linkedMaterials: [] },
   { id: 't108', name: 'Repair staircase spindles', category: 'carpentry', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.50, crewSize: 1, roleId: 'r1', unitRate: 45, linkedMaterials: [] },
+  { id: 't109', name: 'Install timber floor joists', category: 'carpentry', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r1', unitRate: 48, linkedMaterials: ['m47h'] },
   
   // ========== DEMOLITION ==========
   { id: 't110', name: 'Remove stud wall', category: 'demolition', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.20, crewSize: 2, roleId: 'r6', unitRate: 25, linkedMaterials: [] },
@@ -300,14 +423,73 @@ export const DEFAULT_TASKS: Task[] = [
   { id: 't113', name: 'Remove wall tiles', category: 'demolition', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.20, crewSize: 1, roleId: 'r6', unitRate: 15, linkedMaterials: [] },
   { id: 't114', name: 'Skip hire & waste removal', category: 'demolition', unitType: 'skip', pricingMode: 'unit_rate', timePerUnit: 0, crewSize: 0, roleId: 'r6', unitRate: 350, linkedMaterials: [] },
   { id: 't115', name: 'Asbestos survey', category: 'demolition', unitType: 'survey', pricingMode: 'unit_rate', timePerUnit: 0, crewSize: 0, roleId: 'r6', unitRate: 250, linkedMaterials: [] },
+  { id: 't116', name: 'Break out concrete floor', category: 'demolition', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r6', unitRate: 45, linkedMaterials: [] },
+  { id: 't117', name: 'Remove chimney breast', category: 'demolition', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 16.0, crewSize: 2, roleId: 'r6', unitRate: 850, linkedMaterials: [] },
   
   // ========== PLASTERING ==========
   { id: 't120', name: 'Skim coat walls', category: 'plastering', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.12, crewSize: 1, roleId: 'r10', unitRate: 15, linkedMaterials: ['m45'] },
   { id: 't121', name: 'Skim coat ceiling', category: 'plastering', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.15, crewSize: 1, roleId: 'r10', unitRate: 18, linkedMaterials: ['m45'] },
-  { id: 't122', name: 'Install plasterboard walls', category: 'plastering', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.20, crewSize: 2, roleId: 'r10', unitRate: 22, linkedMaterials: ['m43'] },
-  { id: 't123', name: 'Install plasterboard ceiling', category: 'plastering', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r10', unitRate: 28, linkedMaterials: ['m43'] },
+  { id: 't122', name: 'Install plasterboard walls', category: 'plastering', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.20, crewSize: 2, roleId: 'r16', unitRate: 22, linkedMaterials: ['m43'] },
+  { id: 't123', name: 'Install plasterboard ceiling', category: 'plastering', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r16', unitRate: 28, linkedMaterials: ['m43'] },
   { id: 't124', name: 'Patch plaster repair', category: 'plastering', unitType: 'patch', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r10', unitRate: 65, linkedMaterials: [] },
   { id: 't125', name: 'Install coving/cornice', category: 'plastering', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.20, crewSize: 1, roleId: 'r10', unitRate: 22, linkedMaterials: [] },
+  { id: 't126', name: 'Sand & cement render', category: 'plastering', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 1, roleId: 'r10', unitRate: 32, linkedMaterials: [] },
+  { id: 't127', name: 'Install suspended ceiling', category: 'plastering', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.30, crewSize: 2, roleId: 'r16', unitRate: 38, linkedMaterials: [] },
+  
+  // ========== MASONRY & BLOCKWORK ==========
+  { id: 't130', name: 'Build block wall (100mm)', category: 'masonry', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.45, crewSize: 2, roleId: 'r13', unitRate: 65, linkedMaterials: ['m47a'] },
+  { id: 't131', name: 'Build block wall (215mm)', category: 'masonry', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.55, crewSize: 2, roleId: 'r13', unitRate: 85, linkedMaterials: ['m47a'] },
+  { id: 't132', name: 'Install concrete lintel', category: 'masonry', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 2, roleId: 'r13', unitRate: 145, linkedMaterials: ['m47e'] },
+  { id: 't133', name: 'Install steel beam (RSJ)', category: 'masonry', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 4.0, crewSize: 3, roleId: 'r14', unitRate: 650, linkedMaterials: ['m47d'] },
+  { id: 't134', name: 'Pour concrete slab', category: 'masonry', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 3, roleId: 'r6', unitRate: 55, linkedMaterials: ['m47c'] },
+  { id: 't135', name: 'Repoint brickwork', category: 'masonry', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.40, crewSize: 1, roleId: 'r13', unitRate: 48, linkedMaterials: [] },
+  { id: 't136', name: 'Stone wall repair', category: 'masonry', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.65, crewSize: 1, roleId: 'r18', unitRate: 95, linkedMaterials: [] },
+  
+  // ========== HVAC & RENEWABLE ENERGY ==========
+  { id: 't140', name: 'Install heat pump (air source)', category: 'hvac', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 16.0, crewSize: 2, roleId: 'r23', unitRate: 3500, linkedMaterials: ['m48'] },
+  { id: 't141', name: 'Install MVHR system', category: 'hvac', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 24.0, crewSize: 2, roleId: 'r12', unitRate: 2800, linkedMaterials: ['m48a'] },
+  { id: 't142', name: 'Install ducting (insulated)', category: 'hvac', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 1, roleId: 'r12', unitRate: 45, linkedMaterials: ['m48b'] },
+  { id: 't143', name: 'Install air vent grille', category: 'hvac', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.50, crewSize: 1, roleId: 'r12', unitRate: 55, linkedMaterials: ['m48c'] },
+  { id: 't144', name: 'Install smart thermostat', category: 'hvac', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r12', unitRate: 145, linkedMaterials: ['m48d'] },
+  { id: 't145', name: 'Install underfloor heating', category: 'hvac', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.30, crewSize: 2, roleId: 'r5', unitRate: 55, linkedMaterials: ['m24f'] },
+  { id: 't146', name: 'Install zone valve', category: 'hvac', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r5', unitRate: 95, linkedMaterials: ['m48e'] },
+  { id: 't147', name: 'Install solar PV system', category: 'hvac', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 16.0, crewSize: 2, roleId: 'r24', unitRate: 2500, linkedMaterials: [] },
+  { id: 't148', name: 'Install EV charger', category: 'hvac', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 4.0, crewSize: 1, roleId: 'r25', unitRate: 450, linkedMaterials: ['m10h'] },
+  { id: 't149', name: 'Combi boiler replacement', category: 'hvac', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 1, roleId: 'r21', unitRate: 1200, linkedMaterials: ['m24b'] },
+  
+  // ========== IRISH-SPECIFIC SERVICES ==========
+  { id: 't150', name: 'BER assessment', category: 'certification', unitType: 'certificate', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r22', unitRate: 175, linkedMaterials: [] },
+  { id: 't151', name: 'Pre-purchase survey', category: 'certification', unitType: 'survey', pricingMode: 'unit_rate', timePerUnit: 4.0, crewSize: 1, roleId: 'r31', unitRate: 450, linkedMaterials: [] },
+  { id: 't152', name: 'Snag list inspection', category: 'certification', unitType: 'survey', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r31', unitRate: 350, linkedMaterials: [] },
+  { id: 't153', name: 'SEAI grant application support', category: 'certification', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.0, crewSize: 1, roleId: 'r22', unitRate: 150, linkedMaterials: [] },
+  { id: 't154', name: 'Fire safety certificate application', category: 'certification', unitType: 'certificate', pricingMode: 'unit_rate', timePerUnit: 4.0, crewSize: 1, roleId: 'r30', unitRate: 450, linkedMaterials: [] },
+  { id: 't155', name: 'Airtightness test', category: 'certification', unitType: 'certificate', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r22', unitRate: 350, linkedMaterials: [] },
+  
+  // ========== SECURITY & FIRE ==========
+  { id: 't160', name: 'Install fire alarm system', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 1, roleId: 'r26', unitRate: 850, linkedMaterials: [] },
+  { id: 't161', name: 'Install CCTV system', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 1, roleId: 'r27', unitRate: 950, linkedMaterials: [] },
+  { id: 't162', name: 'Install intruder alarm', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 1, roleId: 'r27', unitRate: 750, linkedMaterials: [] },
+  { id: 't163', name: 'Install fire door', category: 'security', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 285, linkedMaterials: ['m37e'] },
+  { id: 't164', name: 'Install emergency lighting', category: 'security', unitType: 'fitting', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r3', unitRate: 95, linkedMaterials: [] },
+  
+  // ========== ADDITIONAL ELECTRICAL ==========
+  { id: 't170', name: 'Full house rewire', category: 'lighting', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 40.0, crewSize: 2, roleId: 'r3', unitRate: 4500, linkedMaterials: [] },
+  { id: 't171', name: 'Install Velux window', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r8', unitRate: 650, linkedMaterials: ['m37b'] },
+  { id: 't172', name: 'Install bifold doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r9', unitRate: 1200, linkedMaterials: ['m37d'] },
+  { id: 't173', name: 'Install sliding patio doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r9', unitRate: 850, linkedMaterials: ['m37c'] },
+  
+  // ========== ADDITIONAL ROOFING ==========
+  { id: 't180', name: 'Install natural slate roof', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.40, crewSize: 2, roleId: 'r8', unitRate: 95, linkedMaterials: ['m42a'] },
+  { id: 't181', name: 'EPDM flat roof installation', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r8', unitRate: 65, linkedMaterials: ['m42f'] },
+  { id: 't182', name: 'GRP fibreglass flat roof', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r8', unitRate: 85, linkedMaterials: ['m42g'] },
+  { id: 't183', name: 'Install roof window flashing', category: 'roofing', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r8', unitRate: 145, linkedMaterials: [] },
+  
+  // ========== GROUNDWORKS ==========
+  { id: 't190', name: 'Excavate foundations', category: 'groundwork', unitType: 'm³', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r36', unitRate: 45, linkedMaterials: [] },
+  { id: 't191', name: 'Install drainage (100mm)', category: 'groundwork', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.30, crewSize: 2, roleId: 'r11', unitRate: 55, linkedMaterials: [] },
+  { id: 't192', name: 'Install soakaway', category: 'groundwork', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r11', unitRate: 850, linkedMaterials: [] },
+  { id: 't193', name: 'Install septic tank', category: 'groundwork', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 16.0, crewSize: 3, roleId: 'r11', unitRate: 2500, linkedMaterials: [] },
+  { id: 't194', name: 'Install driveway drainage channel', category: 'groundwork', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r11', unitRate: 65, linkedMaterials: ['m15j'] },
 ];
 
 export const PROPERTY_TYPES = [
@@ -332,6 +514,7 @@ export const MATERIAL_CATEGORIES = [
   'insulation',
   'windows',
   'roofing',
+  'hvac',
 ] as const;
 
 export const UNIT_TYPES = [
