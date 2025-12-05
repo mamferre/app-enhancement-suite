@@ -40,16 +40,16 @@ export function Header() {
   };
 
   return (
-    <header className="bg-gradient-dark text-primary-foreground px-4 py-3 md:px-6 md:py-4 shadow-lg sticky top-0 z-50">
+    <header className="bg-sidebar-background text-sidebar-foreground px-4 py-3 md:px-6 md:py-4 shadow-lg sticky top-0 z-50">
       <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
         {/* Logo */}
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 md:w-11 md:h-11 bg-gradient-primary rounded-xl flex items-center justify-center font-bold text-lg shadow-glow">
+          <div className="w-10 h-10 md:w-11 md:h-11 bg-primary rounded-xl flex items-center justify-center font-bold text-lg text-primary-foreground shadow-glow">
             Q
           </div>
-          <div>
+          <div className="text-white">
             <h1 className="text-lg md:text-xl font-bold">QuoteBuilder Pro</h1>
-            <p className="text-xs text-muted-foreground/70 hidden sm:block">Construction Quote Generator</p>
+            <p className="text-xs opacity-60 hidden sm:block">Professional Construction Estimator</p>
           </div>
         </div>
 
