@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { ChevronRight, ChevronLeft, Save, X, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -5,6 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent } from '@/components/ui/card';
 import { useQuoteStore, calculateTotals, formatCurrency } from '@/lib/store';
+import { SEAIGrantCalculator } from '@/components/quote/SEAIGrantCalculator';
 import { toast } from 'sonner';
 
 export function ReviewStep() {
@@ -14,6 +16,11 @@ export function ReviewStep() {
   } = useQuoteStore();
 
   const totals = calculateTotals(quoteLineItems);
+  
+  // Extract unique task IDs from line items for grant calculation
+  const selectedTaskIds = useMemo(() => {
+    return [...new Set(quoteLineItems.map(item => item.taskId))];
+  }, [quoteLineItems]);
 
   const handleSave = () => {
     const id = saveQuote();
@@ -146,6 +153,11 @@ export function ReviewStep() {
             <p className="text-3xl font-bold text-primary">{formatCurrency(totals.gross)}</p>
           </div>
         </div>
+      </div>
+      
+      {/* SEAI Grant Calculator */}
+      <div className="mb-6">
+        <SEAIGrantCalculator selectedTaskIds={selectedTaskIds} />
       </div>
 
       {/* Navigation */}
