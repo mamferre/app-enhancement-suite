@@ -23,7 +23,7 @@ interface QuoteStore {
 
   // UI State
   currentStep: number;
-  currentView: 'estimator' | 'admin' | 'dashboard';
+  currentView: 'estimator' | 'admin' | 'dashboard' | 'analytics';
   currentAdminTab: 'materials' | 'roles' | 'tasks' | 'company';
   
   // Quote State
@@ -36,7 +36,7 @@ interface QuoteStore {
 
   // Actions
   setCurrentStep: (step: number) => void;
-  setCurrentView: (view: 'estimator' | 'admin' | 'dashboard') => void;
+  setCurrentView: (view: 'estimator' | 'admin' | 'dashboard' | 'analytics') => void;
   setCurrentAdminTab: (tab: 'materials' | 'roles' | 'tasks' | 'company') => void;
   
   // Client actions

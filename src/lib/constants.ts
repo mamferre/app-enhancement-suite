@@ -373,9 +373,9 @@ export const PURCHASE_UNITS = [
 ] as const;
 
 export const QUOTE_STATUSES = [
-  { value: 'draft', label: 'Draft', color: 'bg-muted' },
-  { value: 'sent', label: 'Sent', color: 'bg-blue-500' },
-  { value: 'accepted', label: 'Accepted', color: 'bg-green-500' },
-  { value: 'rejected', label: 'Rejected', color: 'bg-red-500' },
-  { value: 'expired', label: 'Expired', color: 'bg-amber-500' },
+  { value: 'draft', label: 'Draft', color: 'bg-muted-foreground' },
+  { value: 'sent', label: 'Sent', color: 'bg-info' },
+  { value: 'accepted', label: 'Accepted', color: 'bg-success' },
+  { value: 'rejected', label: 'Rejected', color: 'bg-destructive' },
+  { value: 'expired', label: 'Expired', color: 'bg-warning' },
 ] as const;

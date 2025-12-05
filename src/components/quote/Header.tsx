@@ -1,4 +1,4 @@
-import { Save, RotateCcw, FileText, Settings, LayoutDashboard } from 'lucide-react';
+import { Save, RotateCcw, FileText, Settings, LayoutDashboard, BarChart3 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useQuoteStore } from '@/lib/store';
 import { toast } from 'sonner';
@@ -80,26 +80,38 @@ export function Header() {
           )}
 
           {/* Navigation */}
-          <div className="flex gap-1 ml-2 bg-muted/30 rounded-lg p-1">
+          <div className="flex gap-1 ml-2 bg-sidebar-accent/50 rounded-lg p-1">
             <Button
               variant={currentView === 'dashboard' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setCurrentView('dashboard')}
               className={currentView === 'dashboard' 
-                ? 'bg-primary text-primary-foreground' 
-                : 'text-muted-foreground hover:text-foreground hover:bg-sidebar-accent'
+                ? 'bg-primary text-foreground' 
+                : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent'
               }
             >
               <LayoutDashboard className="w-4 h-4 mr-1" />
               <span className="hidden sm:inline">Dashboard</span>
             </Button>
             <Button
+              variant={currentView === 'analytics' ? 'default' : 'ghost'}
+              size="sm"
+              onClick={() => setCurrentView('analytics')}
+              className={currentView === 'analytics' 
+                ? 'bg-primary text-foreground' 
+                : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent'
+              }
+            >
+              <BarChart3 className="w-4 h-4 mr-1" />
+              <span className="hidden sm:inline">Analytics</span>
+            </Button>
+            <Button
               variant={currentView === 'estimator' ? 'default' : 'ghost'}
               size="sm"
               onClick={() => setCurrentView('estimator')}
               className={currentView === 'estimator' 
-                ? 'bg-primary text-primary-foreground' 
-                : 'text-muted-foreground hover:text-foreground hover:bg-sidebar-accent'
+                ? 'bg-primary text-foreground' 
+                : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent'
               }
             >
               <FileText className="w-4 h-4 mr-1" />
@@ -110,8 +122,8 @@ export function Header() {
               size="sm"
               onClick={() => setCurrentView('admin')}
               className={currentView === 'admin' 
-                ? 'bg-primary text-primary-foreground' 
-                : 'text-muted-foreground hover:text-foreground hover:bg-sidebar-accent'
+                ? 'bg-primary text-foreground' 
+                : 'text-sidebar-foreground/70 hover:text-sidebar-foreground hover:bg-sidebar-accent'
               }
             >
               <Settings className="w-4 h-4 mr-1" />
