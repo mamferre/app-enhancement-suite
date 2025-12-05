@@ -47,9 +47,9 @@ export function Header() {
           <div className="w-10 h-10 md:w-11 md:h-11 bg-primary rounded-xl flex items-center justify-center font-bold text-lg text-primary-foreground shadow-glow">
             Q
           </div>
-          <div className="text-white">
-            <h1 className="text-lg md:text-xl font-bold">QuoteBuilder Pro</h1>
-            <p className="text-xs opacity-60 hidden sm:block">Professional Construction Estimator</p>
+        <div>
+            <h1 className="text-lg md:text-xl font-bold text-foreground">QuoteBuilder Pro</h1>
+            <p className="text-xs text-muted-foreground hidden sm:block">Professional Construction Estimator</p>
           </div>
         </div>
 
