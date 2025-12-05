@@ -327,9 +327,6 @@ export function PreviewStep() {
                     <tr key={item.id} className="border-b border-border/50 group">
                       <td className="py-3 pl-4 text-muted-foreground">
                         <EditableText fieldId={`item-desc-${item.id}`} value={getItemDescription(item)} />
-                        {item.notes && (
-                          <span className="block text-xs text-muted-foreground/70 mt-1">{item.notes}</span>
-                        )}
                       </td>
                       <td className="py-3 text-right text-foreground">
                         {editingItem === item.id ? (

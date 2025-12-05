@@ -31,7 +31,12 @@ export function Dashboard() {
 
   // Calculate stats
   const allQuotes = projects.flatMap(p => 
-    (p.savedQuotes || []).map(q => ({ ...q, project: p, client: clients.find(c => c.id === p.clientId) }))
+    (p.savedQuotes || []).map(q => ({ 
+      ...q, 
+      project: p, 
+      client: clients.find(c => c.id === p.clientId),
+      projectName: p.name || p.address
+    }))
   );
 
   const totalQuoteValue = allQuotes.reduce((sum, q) => sum + (q.totals?.gross || 0), 0);
@@ -47,9 +52,9 @@ export function Dashboard() {
         const term = searchTerm.toLowerCase();
         return (
           q.client?.name?.toLowerCase().includes(term) ||
-          q.project?.name?.toLowerCase().includes(term) ||
+          q.projectName?.toLowerCase().includes(term) ||
           q.project?.address?.toLowerCase().includes(term) ||
-          q.quoteNumber?.toLowerCase().includes(term)
+          q.id?.toLowerCase().includes(term)
         );
       }
       return true;
@@ -237,7 +242,7 @@ export function Dashboard() {
                       {getStatusBadge(quote.status)}
                     </div>
                     <p className="text-sm text-muted-foreground truncate">
-                      {quote.project?.address || quote.project?.name}
+                      {quote.project?.address || quote.projectName}
                     </p>
                     <p className="text-xs text-muted-foreground mt-1">
                       {formatDate(quote.createdAt)} • {quote.quoteTypes?.length || 0} scope(s)

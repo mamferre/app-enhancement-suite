@@ -1,16 +1,38 @@
-import { Save, RotateCcw, FileText, Settings } from 'lucide-react';
+import { Save, RotateCcw, FileText, Settings, LayoutDashboard } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useQuoteStore } from '@/lib/store';
 import { toast } from 'sonner';
 
 export function Header() {
-  const { currentView, setCurrentView, resetAllData, resetQuoteState } = useQuoteStore();
+  const { currentView, setCurrentView, resetAllData, resetQuoteState, saveQuote, selectedClient, selectedProject, quoteLineItems } = useQuoteStore();
 
   const handleSave = () => {
-    toast.success('Data saved successfully!');
+    if (currentView === 'estimator') {
+      if (!selectedClient || !selectedProject) {
+        toast.error('Please select a client and project first');
+        return;
+      }
+      if (quoteLineItems.length === 0) {
+        toast.error('No items to save');
+        return;
+      }
+      const quoteId = saveQuote();
+      if (quoteId) {
+        toast.success('Quote saved successfully!');
+      }
+    } else {
+      toast.success('Settings saved!');
+    }
   };
 
   const handleReset = () => {
+    if (window.confirm('Reset current quote? This will clear all selections.')) {
+      resetQuoteState();
+      toast.success('Quote reset.');
+    }
+  };
+
+  const handleFullReset = () => {
     if (window.confirm('Reset ALL data? This will delete all clients, projects, and quotes.')) {
       resetAllData();
       toast.success('All data reset.');
@@ -33,28 +55,44 @@ export function Header() {
 
         {/* Actions */}
         <div className="flex items-center gap-2 flex-wrap">
-          <Button 
-            variant="ghost" 
-            size="sm"
-            onClick={handleSave}
-            className="text-success-foreground bg-success/90 hover:bg-success"
-          >
-            <Save className="w-4 h-4 mr-1" />
-            <span className="hidden sm:inline">Save</span>
-          </Button>
-          
-          <Button 
-            variant="ghost" 
-            size="sm"
-            onClick={handleReset}
-            className="text-muted-foreground hover:text-foreground hover:bg-sidebar-accent"
-          >
-            <RotateCcw className="w-4 h-4 mr-1" />
-            <span className="hidden sm:inline">Reset</span>
-          </Button>
+          {currentView === 'estimator' && (
+            <>
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={handleSave}
+                className="text-success-foreground bg-success/90 hover:bg-success"
+              >
+                <Save className="w-4 h-4 mr-1" />
+                <span className="hidden sm:inline">Save</span>
+              </Button>
+              
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={handleReset}
+                className="text-muted-foreground hover:text-foreground hover:bg-sidebar-accent"
+              >
+                <RotateCcw className="w-4 h-4 mr-1" />
+                <span className="hidden sm:inline">Reset</span>
+              </Button>
+            </>
+          )}
 
           {/* Navigation */}
-          <div className="flex gap-1 ml-2">
+          <div className="flex gap-1 ml-2 bg-muted/30 rounded-lg p-1">
+            <Button
+              variant={currentView === 'dashboard' ? 'default' : 'ghost'}
+              size="sm"
+              onClick={() => setCurrentView('dashboard')}
+              className={currentView === 'dashboard' 
+                ? 'bg-primary text-primary-foreground' 
+                : 'text-muted-foreground hover:text-foreground hover:bg-sidebar-accent'
+              }
+            >
+              <LayoutDashboard className="w-4 h-4 mr-1" />
+              <span className="hidden sm:inline">Dashboard</span>
+            </Button>
             <Button
               variant={currentView === 'estimator' ? 'default' : 'ghost'}
               size="sm"
