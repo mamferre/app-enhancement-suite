@@ -1,9 +1,11 @@
-import { ChevronRight, ChevronLeft } from 'lucide-react';
+import { useState } from 'react';
+import { ChevronRight, ChevronLeft, AlertTriangle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription } from '@/components/ui/alert';
 import { useQuoteStore, calcArea, calcPerimeter, calcWallArea } from '@/lib/store';
 import { QUOTE_TYPES } from '@/lib/constants';
 import { cn } from '@/lib/utils';
@@ -15,8 +17,109 @@ export function DetailsStep() {
   const { 
     selectedQuoteTypes, projectRooms, quoteAnswers, 
     updateAnswer, setCurrentStep, setLineItems,
-    tasks, materials, roles, quoteSettings
+    tasks, materials, roles, quoteSettings,
+    selectedClient, selectedProject
   } = useQuoteStore();
+  
+  const [validationWarnings, setValidationWarnings] = useState<string[]>([]);
+
+  const validateQuote = (): string[] => {
+    const warnings: string[] = [];
+    
+    // Check client
+    if (!selectedClient) {
+      warnings.push('No client selected (Step 1)');
+    }
+    
+    // Check project
+    if (!selectedProject) {
+      warnings.push('No project selected (Step 2)');
+    }
+    
+    // Check rooms
+    if (projectRooms.length === 0) {
+      warnings.push('No rooms defined (Step 3)');
+    }
+    
+    // Check quote types
+    if (selectedQuoteTypes.length === 0) {
+      warnings.push('No work types selected (Step 4)');
+    }
+    
+    // Check if any work is actually included for selected types
+    let hasIncludedWork = false;
+    
+    selectedQuoteTypes.forEach(typeId => {
+      if (typeId === 'flooring') {
+        const hasFlooringRoom = projectRooms.some(r => quoteAnswers[`flooring_${r.id}`]?.include);
+        const hasStairs = quoteAnswers.flooring_stairs?.include;
+        if (!hasFlooringRoom && !hasStairs) {
+          warnings.push('Flooring: No rooms or stairs selected');
+        } else {
+          hasIncludedWork = true;
+        }
+      }
+      
+      if (typeId === 'painting') {
+        const hasPaintingRoom = projectRooms.some(r => quoteAnswers[`painting_${r.id}`]?.include);
+        if (!hasPaintingRoom) {
+          warnings.push('Painting: No rooms selected');
+        } else {
+          hasIncludedWork = true;
+        }
+      }
+      
+      if (typeId === 'lighting') {
+        const hasLightingRoom = projectRooms.some(r => quoteAnswers[`lighting_${r.id}`]?.include);
+        if (!hasLightingRoom) {
+          warnings.push('Lighting: No rooms selected');
+        } else {
+          hasIncludedWork = true;
+        }
+      }
+      
+      if (typeId === 'bathroom') {
+        const a = quoteAnswers.bathroom || {};
+        const hasAnyBathroomWork = a.fullReno || a.stripOut || a.firstPlumb || a.firstElec || 
+          a.tileWalls || a.tileFloor || a.secondPlumb || a.secondElec;
+        if (!hasAnyBathroomWork) {
+          warnings.push('Bathroom: No work items selected');
+        } else {
+          hasIncludedWork = true;
+        }
+      }
+      
+      if (typeId === 'external') {
+        const a = quoteAnswers.external || {};
+        const hasAnyExternalWork = parseFloat(a.paving as string) > 0 || 
+          parseFloat(a.decking as string) > 0 || parseFloat(a.grass as string) > 0;
+        if (!hasAnyExternalWork) {
+          warnings.push('External: No areas specified');
+        } else {
+          hasIncludedWork = true;
+        }
+      }
+      
+      if (typeId === 'kitchen') {
+        const a = quoteAnswers.kitchen || {};
+        const hasAnyKitchenWork = a.fullInstall || 
+          parseInt(a.wallCabinets as string) > 0 || 
+          parseInt(a.baseCabinets as string) > 0 || 
+          parseFloat(a.worktop as string) > 0;
+        if (!hasAnyKitchenWork) {
+          warnings.push('Kitchen: No work items selected');
+        } else {
+          hasIncludedWork = true;
+        }
+      }
+    });
+    
+    if (selectedQuoteTypes.length > 0 && !hasIncludedWork) {
+      warnings.push('No actual work items will be generated');
+    }
+    
+    return warnings;
+  };
 
   const calculateLineItem = (task: Task, qty: number, roomName: string, roomId: string): LineItem => {
     const role = roles.find(r => r.id === task.roleId);
@@ -68,7 +171,15 @@ export function DetailsStep() {
     };
   };
 
-  const generateQuote = () => {
+  const handleGenerateQuote = () => {
+    const warnings = validateQuote();
+    setValidationWarnings(warnings);
+    
+    // Allow generation even with warnings (user can proceed)
+    generateQuoteItems();
+  };
+
+  const generateQuoteItems = () => {
     const lineItems: LineItem[] = [];
 
     // Flooring
@@ -279,28 +390,51 @@ export function DetailsStep() {
         <p className="text-muted-foreground">Answer questions for each scope</p>
       </div>
 
+      {validationWarnings.length > 0 && (
+        <Alert variant="destructive" className="mb-6 border-warning bg-warning/10">
+          <AlertTriangle className="h-4 w-4 text-warning" />
+          <AlertDescription className="text-warning-foreground">
+            <span className="font-semibold block mb-2">Missing information:</span>
+            <ul className="list-disc list-inside space-y-1">
+              {validationWarnings.map((warning, idx) => (
+                <li key={idx} className="text-sm">{warning}</li>
+              ))}
+            </ul>
+          </AlertDescription>
+        </Alert>
+      )}
+
       <div className="space-y-6">
-        {selectedQuoteTypes.map(typeId => {
-          const typeInfo = QUOTE_TYPES.find(t => t.id === typeId);
-          return (
-            <Card key={typeId} className="border-border overflow-hidden">
-              <CardHeader className="bg-gradient-dark text-primary-foreground py-3">
-                <CardTitle className="text-lg flex items-center gap-2">
-                  <span className="text-xl">{typeInfo?.icon}</span>
-                  {typeInfo?.label}
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="p-4">
-                {typeId === 'flooring' && <FlooringQuestions />}
-                {typeId === 'painting' && <PaintingQuestions />}
-                {typeId === 'lighting' && <LightingQuestions />}
-                {typeId === 'bathroom' && <BathroomQuestions />}
-                {typeId === 'external' && <ExternalQuestions />}
-                {typeId === 'kitchen' && <KitchenQuestions />}
-              </CardContent>
-            </Card>
-          );
-        })}
+        {selectedQuoteTypes.length === 0 ? (
+          <Alert className="border-muted">
+            <AlertTriangle className="h-4 w-4" />
+            <AlertDescription>
+              No work types selected. Go to <button onClick={() => setCurrentStep(4)} className="underline font-medium text-primary">Step 4</button> to select work types.
+            </AlertDescription>
+          </Alert>
+        ) : (
+          selectedQuoteTypes.map(typeId => {
+            const typeInfo = QUOTE_TYPES.find(t => t.id === typeId);
+            return (
+              <Card key={typeId} className="border-border overflow-hidden">
+                <CardHeader className="bg-gradient-dark text-primary-foreground py-3">
+                  <CardTitle className="text-lg flex items-center gap-2">
+                    <span className="text-xl">{typeInfo?.icon}</span>
+                    {typeInfo?.label}
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-4">
+                  {typeId === 'flooring' && <FlooringQuestions />}
+                  {typeId === 'painting' && <PaintingQuestions />}
+                  {typeId === 'lighting' && <LightingQuestions />}
+                  {typeId === 'bathroom' && <BathroomQuestions />}
+                  {typeId === 'external' && <ExternalQuestions />}
+                  {typeId === 'kitchen' && <KitchenQuestions />}
+                </CardContent>
+              </Card>
+            );
+          })
+        )}
       </div>
 
       <div className="flex gap-4 mt-6">
@@ -313,7 +447,7 @@ export function DetailsStep() {
           Back
         </Button>
         <Button 
-          onClick={generateQuote}
+          onClick={handleGenerateQuote}
           className="flex-1 bg-primary hover:bg-primary/90"
         >
           Generate Quote
