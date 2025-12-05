@@ -181,6 +181,20 @@ export const DEFAULT_MATERIALS: Material[] = [
   { id: 'm37e', category: 'windows', name: 'Fire Door FD30', unit: 'piece', costPrice: 125, sellPrice: 205, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
   { id: 'm37f', category: 'windows', name: 'Architrave MDF Primed 2.1m', unit: 'length', costPrice: 6, sellPrice: 12, wasteFactor: 10, isActive: true, purchaseUnit: 'length', coveragePerPack: 2.1 },
   
+  // ========== POCKET DOORS ==========
+  { id: 'm37g', category: 'windows', name: 'Pocket Door Kit Single (726mm)', unit: 'piece', costPrice: 185, sellPrice: 295, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37h', category: 'windows', name: 'Pocket Door Kit Single (826mm)', unit: 'piece', costPrice: 195, sellPrice: 315, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37i', category: 'windows', name: 'Pocket Door Kit Double (2x726mm)', unit: 'piece', costPrice: 345, sellPrice: 550, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37j', category: 'windows', name: 'Pocket Door Kit Double (2x826mm)', unit: 'piece', costPrice: 375, sellPrice: 595, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37k', category: 'windows', name: 'Pocket Door Flush Pull Handle Set', unit: 'piece', costPrice: 22, sellPrice: 38, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37l', category: 'windows', name: 'Pocket Door Privacy Lock', unit: 'piece', costPrice: 35, sellPrice: 58, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37m', category: 'windows', name: 'Pocket Door Soft Close Mechanism', unit: 'piece', costPrice: 48, sellPrice: 78, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37n', category: 'windows', name: 'Primed Internal Door (for Pocket)', unit: 'piece', costPrice: 55, sellPrice: 88, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37o', category: 'windows', name: 'Oak Veneer Door (for Pocket)', unit: 'piece', costPrice: 125, sellPrice: 195, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37p', category: 'windows', name: 'Glass Panel Pocket Door', unit: 'piece', costPrice: 195, sellPrice: 315, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37q', category: 'windows', name: 'Pocket Door Frame Timber 100mm Wall', unit: 'piece', costPrice: 145, sellPrice: 235, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37r', category: 'windows', name: 'Pocket Door Frame Metal 100mm Wall', unit: 'piece', costPrice: 185, sellPrice: 295, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  
   // ========== ROOFING ==========
   { id: 'm38', category: 'roofing', name: 'Concrete Roof Tile Marley', unit: 'm²', costPrice: 18, sellPrice: 32, wasteFactor: 10, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 20 },
   { id: 'm39', category: 'roofing', name: 'Roofing Felt 1F Type', unit: 'm²', costPrice: 5, sellPrice: 10, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 20 },
@@ -477,6 +491,20 @@ export const DEFAULT_TASKS: Task[] = [
   { id: 't171', name: 'Install Velux window', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r8', unitRate: 650, linkedMaterials: ['m37b'] },
   { id: 't172', name: 'Install bifold doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r9', unitRate: 1200, linkedMaterials: ['m37d'] },
   { id: 't173', name: 'Install sliding patio doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r9', unitRate: 850, linkedMaterials: ['m37c'] },
+  
+  // ========== POCKET DOORS ==========
+  { id: 't200', name: 'Install single pocket door (new opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r1', unitRate: 650, linkedMaterials: ['m37g', 'm37n', 'm37k'] },
+  { id: 't201', name: 'Install single pocket door (existing opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r1', unitRate: 480, linkedMaterials: ['m37g', 'm37n', 'm37k'] },
+  { id: 't202', name: 'Install double pocket door (new opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 12.0, crewSize: 2, roleId: 'r1', unitRate: 1150, linkedMaterials: ['m37i', 'm37n', 'm37k'] },
+  { id: 't203', name: 'Install double pocket door (existing opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 10.0, crewSize: 2, roleId: 'r1', unitRate: 950, linkedMaterials: ['m37i', 'm37n', 'm37k'] },
+  { id: 't204', name: 'Convert hinged door to pocket door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 10.0, crewSize: 2, roleId: 'r1', unitRate: 850, linkedMaterials: ['m37g', 'm37k'] },
+  { id: 't205', name: 'Install pocket door soft close mechanism', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37m'] },
+  { id: 't206', name: 'Install pocket door privacy lock', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r1', unitRate: 75, linkedMaterials: ['m37l'] },
+  { id: 't207', name: 'Replace pocket door panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 185, linkedMaterials: ['m37n'] },
+  { id: 't208', name: 'Install glass pocket door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 7.0, crewSize: 2, roleId: 'r1', unitRate: 720, linkedMaterials: ['m37g', 'm37p', 'm37k'] },
+  { id: 't209', name: 'Pocket door frame repair', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r1', unitRate: 225, linkedMaterials: [] },
+  { id: 't210', name: 'Pocket door track/runner replacement', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.0, crewSize: 1, roleId: 'r1', unitRate: 145, linkedMaterials: [] },
+  { id: 't211', name: 'Pocket door handle/pull replacement', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.5, crewSize: 1, roleId: 'r1', unitRate: 55, linkedMaterials: ['m37k'] },
   
   // ========== ADDITIONAL ROOFING ==========
   { id: 't180', name: 'Install natural slate roof', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.40, crewSize: 2, roleId: 'r8', unitRate: 95, linkedMaterials: ['m42a'] },
