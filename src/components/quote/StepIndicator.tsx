@@ -11,18 +11,16 @@ export function StepIndicator() {
       {STEPS.map((step, index) => {
         const isActive = step.num === currentStep;
         const isComplete = step.num < currentStep;
-        const isClickable = step.num < currentStep;
 
         return (
           <div key={step.num} className="flex items-center">
             <button
-              onClick={() => isClickable && setCurrentStep(step.num)}
-              disabled={!isClickable}
+              onClick={() => setCurrentStep(step.num)}
               className={cn(
-                'flex items-center gap-1.5 md:gap-2 px-2.5 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200',
+                'flex items-center gap-1.5 md:gap-2 px-2.5 py-1.5 md:px-4 md:py-2 rounded-full text-xs md:text-sm font-semibold transition-all duration-200 cursor-pointer',
                 isActive && 'bg-primary text-primary-foreground shadow-glow',
-                isComplete && 'bg-accent text-accent-foreground border-2 border-success cursor-pointer hover:bg-accent/80',
-                !isActive && !isComplete && 'bg-muted text-muted-foreground cursor-not-allowed'
+                isComplete && 'bg-accent text-accent-foreground border-2 border-success hover:bg-accent/80',
+                !isActive && !isComplete && 'bg-muted text-muted-foreground hover:bg-muted/80'
               )}
             >
               <span className={cn(
