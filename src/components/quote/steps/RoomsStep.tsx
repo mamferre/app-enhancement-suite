@@ -28,7 +28,7 @@ export function RoomsStep() {
       name: name.trim(),
       length: parseFloat(length),
       width: parseFloat(width),
-      ceilingHeight: parseFloat(ceilingHeight) || 2.4,
+      height: parseFloat(ceilingHeight) || 2.4,
     });
     
     setName('');
@@ -60,7 +60,7 @@ export function RoomsStep() {
       name: preset.name,
       length: preset.length,
       width: preset.width,
-      ceilingHeight: 2.4,
+      height: 2.4,
     });
     toast.success(`${preset.name} added!`);
   };

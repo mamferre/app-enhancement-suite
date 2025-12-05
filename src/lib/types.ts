@@ -13,25 +13,30 @@ export interface Room {
   name: string;
   length: number;
   width: number;
-  ceilingHeight: number;
+  height: number;
 }
 
 export interface SavedQuote {
   id: string;
   createdAt: string;
+  updatedAt?: string;
+  quoteNumber?: string;
   quoteTypes: QuoteTypeId[];
   quoteAnswers: Record<string, QuoteAnswer>;
   quoteLineItems: LineItem[];
   totals: QuoteTotals;
-  status?: 'draft' | 'sent' | 'accepted' | 'rejected';
+  status: 'draft' | 'sent' | 'accepted' | 'rejected' | 'expired';
   notes?: string;
+  sentDate?: string;
+  expiryDate?: string;
 }
 
 export interface Project {
   id: string;
   clientId: string;
+  name?: string;
   address: string;
-  propertyType: 'house' | 'apartment' | 'duplex' | 'bungalow' | 'commercial';
+  propertyType: string;
   rooms: Room[];
   savedQuotes: SavedQuote[];
   createdAt: string;
@@ -40,7 +45,7 @@ export interface Project {
 
 export interface Material {
   id: string;
-  category: MaterialCategory;
+  category: string;
   name: string;
   unit: string;
   costPrice: number;
@@ -50,8 +55,6 @@ export interface Material {
   purchaseUnit: string;
   coveragePerPack: number;
 }
-
-export type MaterialCategory = 'flooring' | 'tile' | 'paint' | 'electrical' | 'plumbing' | 'external' | 'kitchen' | 'general';
 
 export interface Role {
   id: string;
@@ -63,7 +66,7 @@ export interface Role {
 export interface Task {
   id: string;
   name: string;
-  category: QuoteTypeId;
+  category: string;
   unitType: string;
   pricingMode: 'productivity' | 'unit_rate';
   timePerUnit: number;
@@ -73,10 +76,10 @@ export interface Task {
   linkedMaterials: string[];
 }
 
-export type QuoteTypeId = 'flooring' | 'painting' | 'lighting' | 'bathroom' | 'external' | 'kitchen';
+export type QuoteTypeId = string;
 
 export interface QuoteType {
-  id: QuoteTypeId;
+  id: string;
   label: string;
   desc: string;
   icon: string;
@@ -93,6 +96,7 @@ export interface LineItem {
   taskName: string;
   roomName: string;
   roomId: string;
+  category?: string;
   quantity: number;
   unit: string;
   labourHours: number;
@@ -104,6 +108,7 @@ export interface LineItem {
   isConsumables?: boolean;
   isCustom?: boolean;
   customDescription?: string;
+  notes?: string;
 }
 
 export interface QuoteTotals {
@@ -148,7 +153,7 @@ export interface AppState {
   
   // Current wizard state
   currentStep: number;
-  currentView: 'estimator' | 'admin';
+  currentView: 'estimator' | 'admin' | 'dashboard';
   currentAdminTab: 'materials' | 'roles' | 'tasks' | 'company';
   
   selectedClient: Client | null;

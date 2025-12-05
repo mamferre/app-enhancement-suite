@@ -1,5 +1,7 @@
 import { Header } from '@/components/quote/Header';
 import { StepIndicator } from '@/components/quote/StepIndicator';
+import { AdminPanel } from '@/components/quote/admin/AdminPanel';
+import { Dashboard } from '@/components/quote/Dashboard';
 import { ClientStep } from '@/components/quote/steps/ClientStep';
 import { ProjectStep } from '@/components/quote/steps/ProjectStep';
 import { RoomsStep } from '@/components/quote/steps/RoomsStep';
@@ -7,7 +9,6 @@ import { TypeStep } from '@/components/quote/steps/TypeStep';
 import { DetailsStep } from '@/components/quote/steps/DetailsStep';
 import { ReviewStep } from '@/components/quote/steps/ReviewStep';
 import { PreviewStep } from '@/components/quote/steps/PreviewStep';
-import { AdminPanel } from '@/components/quote/admin/AdminPanel';
 import { useQuoteStore } from '@/lib/store';
 import { Card, CardContent } from '@/components/ui/card';
 
@@ -32,18 +33,22 @@ const Index = () => {
       <Header />
       
       <main className="max-w-5xl mx-auto px-4 py-6 md:py-8">
-        <Card className="shadow-xl border-0">
-          <CardContent className="p-4 md:p-8">
-            {currentView === 'estimator' ? (
-              <>
-                <StepIndicator />
-                {renderStep()}
-              </>
-            ) : (
-              <AdminPanel />
-            )}
-          </CardContent>
-        </Card>
+        {currentView === 'dashboard' ? (
+          <Dashboard />
+        ) : (
+          <Card className="shadow-xl border-0">
+            <CardContent className="p-4 md:p-8">
+              {currentView === 'estimator' ? (
+                <>
+                  <StepIndicator />
+                  {renderStep()}
+                </>
+              ) : (
+                <AdminPanel />
+              )}
+            </CardContent>
+          </Card>
+        )}
       </main>
     </div>
   );

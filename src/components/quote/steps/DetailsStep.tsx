@@ -110,7 +110,7 @@ export function DetailsStep() {
         const a = quoteAnswers[`painting_${r.id}`];
         if (!a?.include) return;
         const area = calcArea(r.length, r.width);
-        const wa = calcWallArea(calcPerimeter(r.length, r.width), r.ceilingHeight);
+        const wa = calcWallArea(calcPerimeter(r.length, r.width), r.height || 2.4);
 
         if (a.prep) {
           const t = tasks.find(t => t.id === 't14');
@@ -408,7 +408,7 @@ function PaintingQuestions() {
     <div className="space-y-4">
       {projectRooms.map(room => {
         const a = quoteAnswers[`painting_${room.id}`] || {};
-        const wa = calcWallArea(calcPerimeter(room.length, room.width), room.ceilingHeight);
+        const wa = calcWallArea(calcPerimeter(room.length, room.width), room.height || 2.4);
         
         return (
           <RoomQuestion
