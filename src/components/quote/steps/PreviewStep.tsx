@@ -186,7 +186,20 @@ export function PreviewStep() {
           <ChevronLeft className="w-4 h-4 mr-2" />
           Back to Review
         </Button>
-        <div className="flex gap-2">
+        <div className="flex gap-2 flex-wrap">
+          {/* Logo Upload Button */}
+          <label className="cursor-pointer">
+            <Button 
+              variant="outline"
+              asChild
+            >
+              <span>
+                <ImageIcon className="w-4 h-4 mr-2" />
+                {companySettings.logo ? 'Change Logo' : 'Add Logo'}
+              </span>
+            </Button>
+            <input type="file" accept="image/*" className="hidden" onChange={handleLogoUpload} />
+          </label>
           <Button 
             variant="outline"
             onClick={handleDuplicate}
@@ -203,7 +216,7 @@ export function PreviewStep() {
           </Button>
           <Button 
             onClick={handlePrint}
-            className="bg-primary hover:bg-primary/90"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             <Printer className="w-4 h-4 mr-2" />
             Print
@@ -212,10 +225,10 @@ export function PreviewStep() {
       </div>
 
       {/* Editing hint */}
-      <div className="bg-accent/50 border border-border rounded-lg p-3 mb-4 no-print">
-        <p className="text-sm text-muted-foreground">
+      <div className="bg-accent border border-border rounded-lg p-3 mb-4 no-print">
+        <p className="text-sm text-accent-foreground">
           <Edit2 className="w-4 h-4 inline mr-1" />
-          Click any text to edit it before printing. All fields are editable.
+          Click any text to edit it before printing. All fields are editable. Use "Add Logo" to include your company logo.
         </p>
       </div>
 
@@ -232,16 +245,11 @@ export function PreviewStep() {
             <p className="text-muted-foreground">Valid until: {expiryDate}</p>
           </div>
           <div className="text-right">
-            {/* Logo upload area */}
-            <div className="mb-2 no-print">
-              <label className="cursor-pointer inline-flex items-center gap-2 text-xs text-muted-foreground hover:text-foreground">
-                <ImageIcon className="w-4 h-4" />
-                {companySettings.logo ? 'Change logo' : 'Add logo'}
-                <input type="file" accept="image/*" className="hidden" onChange={handleLogoUpload} />
-              </label>
-            </div>
+            {/* Logo display area */}
             {companySettings.logo && (
-              <img src={companySettings.logo} alt="Company logo" className="h-16 w-auto ml-auto mb-2 object-contain" />
+              <div className="mb-3">
+                <img src={companySettings.logo} alt="Company logo" className="h-20 w-auto ml-auto object-contain" />
+              </div>
             )}
             <p className="font-bold text-lg text-foreground">
               <EditableText fieldId="companyName" value={companySettings.name} />
