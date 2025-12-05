@@ -98,8 +98,9 @@ export function Dashboard() {
 
   const getStatusBadge = (status: string) => {
     const statusConfig = QUOTE_STATUSES.find(s => s.value === status);
+    const colorClass = statusConfig?.color || 'bg-muted-foreground';
     return (
-      <Badge variant="secondary" className={`${statusConfig?.color} text-white`}>
+      <Badge variant="secondary" className={`${colorClass} text-white border-0`}>
         {statusConfig?.label || status}
       </Badge>
     );
