@@ -1,12 +1,12 @@
 import React, { useState, useRef, useMemo } from 'react';
-import { ChevronLeft, Printer, Download, Copy, Edit2, Check, X, Image as ImageIcon } from 'lucide-react';
+import { ChevronLeft, Printer, Download, Copy, Edit2, Check, X, Image as ImageIcon, Home, Wrench, Layers, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useQuoteStore, calculateTotals, formatCurrency } from '@/lib/store';
 import { QUOTE_TYPES } from '@/lib/constants';
 import { toast } from 'sonner';
-import { getCSIDivision, getCSICodeFromCategory } from '@/lib/csiDivisions';
+import { GroupingMode, GROUPING_OPTIONS, groupLineItems } from '@/lib/quoteGrouping';
 
 export function PreviewStep() {
   const { 
@@ -19,6 +19,7 @@ export function PreviewStep() {
   const [editValues, setEditValues] = useState<Record<string, string>>({});
   const [customNotes, setCustomNotes] = useState('');
   const [editingItem, setEditingItem] = useState<string | null>(null);
+  const [groupingMode, setGroupingMode] = useState<GroupingMode>('room');
   const printRef = useRef<HTMLDivElement>(null);
 
   const totals = calculateTotals(quoteLineItems);
@@ -26,38 +27,10 @@ export function PreviewStep() {
   const today = new Date().toLocaleDateString('en-IE');
   const expiryDate = new Date(Date.now() + quoteSettings.quoteValidityDays * 24 * 60 * 60 * 1000).toLocaleDateString('en-IE');
 
-  // Group items by CSI division
-  const csiGroups = useMemo(() => {
-    const groups: Record<string, { divisionName: string; divisionCode: string; items: typeof quoteLineItems }> = {};
-    
-    quoteLineItems.forEach(item => {
-      const csiCode = item.csiCode || getCSICodeFromCategory(item.category || 'general');
-      const divisionCode = csiCode.substring(0, 2);
-      const division = getCSIDivision(divisionCode);
-      const key = divisionCode;
-      
-      if (!groups[key]) {
-        groups[key] = {
-          divisionCode,
-          divisionName: division?.name || 'General Requirements',
-          items: []
-        };
-      }
-      groups[key].items.push(item);
-    });
-    
-    // Sort by division code
-    return Object.values(groups).sort((a, b) => a.divisionCode.localeCompare(b.divisionCode));
-  }, [quoteLineItems]);
-
-  // Also keep room groups for reference within each CSI section
-  const roomGroups: Record<string, typeof quoteLineItems> = {};
-  quoteLineItems.forEach(item => {
-    if (!roomGroups[item.roomName]) {
-      roomGroups[item.roomName] = [];
-    }
-    roomGroups[item.roomName].push(item);
-  });
+  // Group items based on selected mode
+  const groupedItems = useMemo(() => {
+    return groupLineItems(quoteLineItems, groupingMode);
+  }, [quoteLineItems, groupingMode]);
 
   // Generate description
   const getItemDescription = (item: typeof quoteLineItems[0]) => {
@@ -251,10 +224,35 @@ export function PreviewStep() {
 
       {/* Editing hint */}
       <div className="bg-accent border border-border rounded-lg p-3 mb-4 no-print">
-        <p className="text-sm text-accent-foreground">
-          <Edit2 className="w-4 h-4 inline mr-1" />
-          Click any text to edit it before printing. All fields are editable. Use "Add Logo" to include your company logo.
-        </p>
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <p className="text-sm text-accent-foreground">
+            <Edit2 className="w-4 h-4 inline mr-1" />
+            Click any text to edit. Use "Add Logo" to include your company logo.
+          </p>
+          <div className="flex flex-wrap gap-1 bg-background/50 p-1 rounded-lg">
+            {GROUPING_OPTIONS.map((option) => {
+              const icons: Record<GroupingMode, React.ReactNode> = {
+                room: <Home className="w-3 h-3" />,
+                type: <Wrench className="w-3 h-3" />,
+                csi: <Layers className="w-3 h-3" />,
+                flat: <List className="w-3 h-3" />,
+              };
+              return (
+                <Button
+                  key={option.value}
+                  variant={groupingMode === option.value ? 'default' : 'ghost'}
+                  size="sm"
+                  onClick={() => setGroupingMode(option.value)}
+                  className="h-7 px-2 text-xs"
+                  title={option.description}
+                >
+                  {icons[option.value]}
+                  <span className="ml-1 hidden sm:inline">{option.label}</span>
+                </Button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
       {/* Quote Document */}
@@ -339,79 +337,85 @@ export function PreviewStep() {
           </p>
         </div>
 
-        {/* Items Table - Organized by CSI Division */}
+        {/* Items Table - Organized by Selected Grouping */}
         <div className="mb-8">
-          <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">Schedule of Works (CSI Format)</p>
+          <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">
+            Schedule of Works {groupingMode === 'csi' ? '(CSI Format)' : groupingMode === 'room' ? '(By Location)' : groupingMode === 'type' ? '(By Trade)' : ''}
+          </p>
           
-          {csiGroups.map((group) => {
-            const groupTotal = group.items.reduce((sum, item) => sum + item.total, 0);
-            
-            return (
-              <div key={group.divisionCode} className="mb-6">
-                {/* CSI Division Header */}
+          {groupedItems.map((group) => (
+            <div key={group.key} className="mb-6">
+              {/* Group Header */}
+              {groupingMode !== 'flat' && (
                 <div className="bg-muted/70 border-l-4 border-primary px-4 py-2 mb-2">
                   <div className="flex justify-between items-center">
                     <div className="flex items-center gap-3">
-                      <span className="font-mono text-sm font-bold text-primary">Division {group.divisionCode}</span>
-                      <span className="font-semibold text-foreground">{group.divisionName}</span>
+                      {groupingMode === 'csi' && (
+                        <span className="font-mono text-sm font-bold text-primary">Division {group.key}</span>
+                      )}
+                      <span className="font-semibold text-foreground">{group.sublabel || group.label}</span>
                     </div>
-                    <span className="font-semibold text-foreground">{formatCurrency(groupTotal)}</span>
+                    <span className="font-semibold text-foreground">{formatCurrency(group.total)}</span>
                   </div>
                 </div>
-                
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-border">
-                      <th className="text-left py-2 text-xs font-medium text-muted-foreground uppercase w-24">Location</th>
-                      <th className="text-left py-2 text-xs font-medium text-muted-foreground uppercase">Description of Works</th>
-                      <th className="text-right py-2 text-xs font-medium text-muted-foreground uppercase w-28">Amount</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {group.items.map(item => (
-                      <tr key={item.id} className="border-b border-border/30 group">
+              )}
+              
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b border-border">
+                    {groupingMode !== 'room' && (
+                      <th className="text-left py-2 text-xs font-medium text-muted-foreground uppercase w-28">Location</th>
+                    )}
+                    <th className="text-left py-2 text-xs font-medium text-muted-foreground uppercase">Description of Works</th>
+                    <th className="text-right py-2 text-xs font-medium text-muted-foreground uppercase w-28">Amount</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {group.items.map(item => (
+                    <tr key={item.id} className="border-b border-border/30 group">
+                      {groupingMode !== 'room' && (
                         <td className="py-2 text-sm text-muted-foreground">
                           {item.roomName}
                         </td>
-                        <td className="py-2 text-foreground">
-                          <EditableText fieldId={`item-desc-${item.id}`} value={getItemDescription(item)} />
-                        </td>
-                        <td className="py-2 text-right text-foreground">
-                          {editingItem === item.id ? (
-                            <div className="flex items-center justify-end gap-1">
-                              <Input
-                                type="number"
-                                defaultValue={item.total.toFixed(2)}
-                                className="w-24 h-7 text-sm text-right"
-                                onKeyDown={(e) => {
-                                  if (e.key === 'Enter') {
-                                    handleItemEdit(item.id, parseFloat((e.target as HTMLInputElement).value));
-                                  }
-                                  if (e.key === 'Escape') setEditingItem(null);
-                                }}
-                                autoFocus
-                              />
-                              <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setEditingItem(null)}>
-                                <X className="h-3 w-3" />
-                              </Button>
-                            </div>
-                          ) : (
-                            <span 
-                              className="cursor-pointer hover:bg-accent/50 rounded px-2 py-1 inline-flex items-center gap-1 no-print-hover"
-                              onClick={() => setEditingItem(item.id)}
-                            >
-                              {formatCurrency(item.total)}
-                              <Edit2 className="h-3 w-3 opacity-0 group-hover:opacity-50 no-print" />
-                            </span>
-                          )}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            );
-          })}
+                      )}
+                      <td className="py-2 text-foreground">
+                        <EditableText fieldId={`item-desc-${item.id}`} value={getItemDescription(item)} />
+                      </td>
+                      <td className="py-2 text-right text-foreground">
+                        {editingItem === item.id ? (
+                          <div className="flex items-center justify-end gap-1">
+                            <Input
+                              type="number"
+                              defaultValue={item.total.toFixed(2)}
+                              className="w-24 h-7 text-sm text-right"
+                              onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                  handleItemEdit(item.id, parseFloat((e.target as HTMLInputElement).value));
+                                }
+                                if (e.key === 'Escape') setEditingItem(null);
+                              }}
+                              autoFocus
+                            />
+                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setEditingItem(null)}>
+                              <X className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        ) : (
+                          <span 
+                            className="cursor-pointer hover:bg-accent/50 rounded px-2 py-1 inline-flex items-center gap-1 no-print-hover"
+                            onClick={() => setEditingItem(item.id)}
+                          >
+                            {formatCurrency(item.total)}
+                            <Edit2 className="h-3 w-3 opacity-0 group-hover:opacity-50 no-print" />
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ))}
         </div>
 
         {/* Custom Notes */}

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ChevronRight, ChevronLeft, Save, X, RefreshCw, List, Layers } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Save, X, RefreshCw, Home, Wrench, Layers, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -8,7 +8,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { useQuoteStore, calculateTotals, formatCurrency } from '@/lib/store';
 import { SEAIGrantCalculator } from '@/components/quote/SEAIGrantCalculator';
 import { toast } from 'sonner';
-import { getCSIDivision, getCSICodeFromCategory } from '@/lib/csiDivisions';
+import { GroupingMode, GROUPING_OPTIONS, groupLineItems } from '@/lib/quoteGrouping';
 
 export function ReviewStep() {
   const { 
@@ -16,7 +16,7 @@ export function ReviewStep() {
     removeLineItem, setCurrentStep, saveQuote, updateQuoteSettings
   } = useQuoteStore();
 
-  const [viewMode, setViewMode] = useState<'flat' | 'csi'>('csi');
+  const [groupingMode, setGroupingMode] = useState<GroupingMode>('room');
 
   const totals = calculateTotals(quoteLineItems);
   
@@ -25,25 +25,10 @@ export function ReviewStep() {
     return [...new Set(quoteLineItems.map(item => item.taskId))];
   }, [quoteLineItems]);
 
-  // Group line items by CSI division
-  const groupedByCSI = useMemo(() => {
-    const groups = new Map<string, typeof quoteLineItems>();
-    
-    quoteLineItems.forEach(item => {
-      const csiCode = item.csiCode || getCSICodeFromCategory(item.category || 'general');
-      const divisionCode = csiCode.substring(0, 2);
-      const division = getCSIDivision(divisionCode);
-      const key = division ? `${divisionCode} - ${division.name}` : '01 - General Requirements';
-      
-      if (!groups.has(key)) {
-        groups.set(key, []);
-      }
-      groups.get(key)!.push(item);
-    });
-    
-    // Sort by division code
-    return new Map([...groups.entries()].sort((a, b) => a[0].localeCompare(b[0])));
-  }, [quoteLineItems]);
+  // Group line items based on selected mode
+  const groupedItems = useMemo(() => {
+    return groupLineItems(quoteLineItems, groupingMode);
+  }, [quoteLineItems, groupingMode]);
 
   const handleSave = () => {
     const id = saveQuote();
@@ -113,102 +98,75 @@ export function ReviewStep() {
       </Card>
 
       {/* Line Items Table */}
-      <div className="mb-4 flex justify-between items-center">
+      <div className="mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <h3 className="text-lg font-semibold text-foreground">Line Items</h3>
-        <div className="flex gap-2">
-          <Button
-            variant={viewMode === 'flat' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setViewMode('flat')}
-          >
-            <List className="w-4 h-4 mr-1" />
-            Flat View
-          </Button>
-          <Button
-            variant={viewMode === 'csi' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setViewMode('csi')}
-          >
-            <Layers className="w-4 h-4 mr-1" />
-            CSI Groups
-          </Button>
+        <div className="flex flex-wrap gap-1 bg-muted p-1 rounded-lg">
+          {GROUPING_OPTIONS.map((option) => {
+            const icons: Record<GroupingMode, React.ReactNode> = {
+              room: <Home className="w-3.5 h-3.5" />,
+              type: <Wrench className="w-3.5 h-3.5" />,
+              csi: <Layers className="w-3.5 h-3.5" />,
+              flat: <List className="w-3.5 h-3.5" />,
+            };
+            return (
+              <Button
+                key={option.value}
+                variant={groupingMode === option.value ? 'default' : 'ghost'}
+                size="sm"
+                onClick={() => setGroupingMode(option.value)}
+                className="h-8 px-3 text-xs"
+                title={option.description}
+              >
+                {icons[option.value]}
+                <span className="ml-1.5 hidden sm:inline">{option.label}</span>
+              </Button>
+            );
+          })}
         </div>
       </div>
 
-      {viewMode === 'csi' ? (
-        // CSI Grouped View
-        <div className="space-y-4 mb-6">
-          {Array.from(groupedByCSI.entries()).map(([divisionName, items]) => (
-            <div key={divisionName} className="border rounded-xl border-border overflow-hidden">
+      {/* Grouped View */}
+      <div className="space-y-4 mb-6">
+        {groupedItems.map((group) => (
+          <div key={group.key} className="border rounded-xl border-border overflow-hidden">
+            {groupingMode !== 'flat' && (
               <div className="bg-muted px-4 py-2 font-semibold text-foreground flex items-center gap-2">
-                <span className="text-primary font-mono text-sm">{divisionName.substring(0, 2)}</span>
-                <span>{divisionName.substring(5)}</span>
+                {groupingMode === 'csi' && (
+                  <span className="text-primary font-mono text-sm">{group.key}</span>
+                )}
+                <span>{group.sublabel || group.label}</span>
                 <span className="ml-auto text-muted-foreground text-sm">
-                  {formatCurrency(items.reduce((sum, item) => sum + item.total, 0))}
+                  {formatCurrency(group.total)}
                 </span>
               </div>
-              <table className="w-full text-sm">
-                <thead>
-                  <tr className="bg-muted/50">
+            )}
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-muted/50">
+                  {groupingMode !== 'room' && (
                     <th className="text-left p-3 font-medium text-muted-foreground">Room</th>
-                    <th className="text-left p-3 font-medium text-muted-foreground">Description</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">Qty</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground hidden md:table-cell">Hours</th>
-                    <th className="text-right p-3 font-medium text-muted-foreground">Total</th>
-                    <th className="p-3 w-10"></th>
-                  </tr>
-                </thead>
-                <tbody className="bg-card">
-                  {items.map((item) => (
-                    <tr key={item.id} className="border-t border-border hover:bg-muted/50 transition-colors">
-                      <td className="p-3 text-foreground">{item.roomName}</td>
-                      <td className="p-3 text-foreground">{item.taskName}</td>
-                      <td className="p-3 text-right text-foreground">
-                        {item.quantity} <span className="text-muted-foreground text-xs">{item.unit}</span>
-                      </td>
-                      <td className="p-3 text-right text-foreground hidden md:table-cell">{item.labourHours.toFixed(1)}</td>
-                      <td className="p-3 text-right font-semibold text-foreground">{formatCurrency(item.total)}</td>
-                      <td className="p-3">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => removeLineItem(item.id)}
-                          className="h-8 w-8 p-0 text-destructive hover:text-destructive hover:bg-destructive/10"
-                        >
-                          <X className="w-4 h-4" />
-                        </Button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          ))}
-        </div>
-      ) : (
-        // Flat View
-        <div className="overflow-x-auto border rounded-xl border-border mb-6">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="bg-muted">
-                <th className="text-left p-3 font-semibold text-muted-foreground">CSI</th>
-                <th className="text-left p-3 font-semibold text-muted-foreground">Room</th>
-                <th className="text-left p-3 font-semibold text-muted-foreground">Description</th>
-                <th className="text-right p-3 font-semibold text-muted-foreground">Qty</th>
-                <th className="text-right p-3 font-semibold text-muted-foreground hidden md:table-cell">Hours</th>
-                <th className="text-right p-3 font-semibold text-muted-foreground hidden lg:table-cell">Labour</th>
-                <th className="text-right p-3 font-semibold text-muted-foreground hidden lg:table-cell">Materials</th>
-                <th className="text-right p-3 font-semibold text-muted-foreground">Total</th>
-                <th className="p-3 w-10"></th>
-              </tr>
-            </thead>
-            <tbody className="bg-card">
-              {quoteLineItems.map((item) => {
-                const csiCode = item.csiCode || getCSICodeFromCategory(item.category || 'general');
-                return (
+                  )}
+                  {groupingMode !== 'type' && groupingMode !== 'csi' && (
+                    <th className="text-left p-3 font-medium text-muted-foreground">Type</th>
+                  )}
+                  <th className="text-left p-3 font-medium text-muted-foreground">Description</th>
+                  <th className="text-right p-3 font-medium text-muted-foreground">Qty</th>
+                  <th className="text-right p-3 font-medium text-muted-foreground hidden md:table-cell">Hours</th>
+                  <th className="text-right p-3 font-medium text-muted-foreground hidden lg:table-cell">Labour</th>
+                  <th className="text-right p-3 font-medium text-muted-foreground hidden lg:table-cell">Materials</th>
+                  <th className="text-right p-3 font-medium text-muted-foreground">Total</th>
+                  <th className="p-3 w-10"></th>
+                </tr>
+              </thead>
+              <tbody className="bg-card">
+                {group.items.map((item) => (
                   <tr key={item.id} className="border-t border-border hover:bg-muted/50 transition-colors">
-                    <td className="p-3 text-muted-foreground font-mono text-xs">{csiCode.substring(0, 5)}</td>
-                    <td className="p-3 text-foreground">{item.roomName}</td>
+                    {groupingMode !== 'room' && (
+                      <td className="p-3 text-foreground">{item.roomName}</td>
+                    )}
+                    {groupingMode !== 'type' && groupingMode !== 'csi' && (
+                      <td className="p-3 text-muted-foreground text-xs capitalize">{item.category}</td>
+                    )}
                     <td className="p-3 text-foreground">{item.taskName}</td>
                     <td className="p-3 text-right text-foreground">
                       {item.quantity} <span className="text-muted-foreground text-xs">{item.unit}</span>
@@ -228,12 +186,12 @@ export function ReviewStep() {
                       </Button>
                     </td>
                   </tr>
-                );
-              })}
-            </tbody>
-          </table>
-        </div>
-      )}
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+      </div>
 
       {/* Totals */}
       <div className="bg-gradient-dark rounded-xl p-6 text-primary-foreground mb-6">
