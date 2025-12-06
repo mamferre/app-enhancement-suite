@@ -1,4 +1,5 @@
-import { Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { Plus, Trash2, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -8,6 +9,7 @@ import { MATERIAL_CATEGORIES, PURCHASE_UNITS } from '@/lib/constants';
 
 export function MaterialsAdmin() {
   const { materials, addMaterial, updateMaterial, deleteMaterial } = useQuoteStore();
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleAddMaterial = () => {
     addMaterial({
@@ -23,14 +25,30 @@ export function MaterialsAdmin() {
     });
   };
 
+  const filteredMaterials = materials.filter(m =>
+    m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    m.category.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-xl font-bold text-foreground">Materials Database</h3>
-        <Button onClick={handleAddMaterial} className="bg-primary hover:bg-primary/90">
-          <Plus className="w-4 h-4 mr-2" />
-          Add Material
-        </Button>
+        <div className="flex gap-2">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              placeholder="Search materials..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 h-9 w-64"
+            />
+          </div>
+          <Button onClick={handleAddMaterial} className="bg-primary hover:bg-primary/90">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Material
+          </Button>
+        </div>
       </div>
 
       <div className="overflow-x-auto border rounded-xl border-border">
@@ -50,7 +68,7 @@ export function MaterialsAdmin() {
             </tr>
           </thead>
           <tbody className="bg-card">
-            {materials.map((m) => (
+            {filteredMaterials.map((m) => (
               <tr key={m.id} className="border-t border-border">
                 <td className="p-2">
                   <Select

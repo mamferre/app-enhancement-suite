@@ -1,4 +1,5 @@
-import { Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { Plus, Trash2, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -8,6 +9,7 @@ import { QuoteTypeId } from '@/lib/types';
 
 export function TasksAdmin() {
   const { tasks, addTask, updateTask, deleteTask } = useQuoteStore();
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleAddTask = () => {
     addTask({
@@ -23,14 +25,30 @@ export function TasksAdmin() {
     });
   };
 
+  const filteredTasks = tasks.filter(t =>
+    t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    t.category.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-xl font-bold text-foreground">Tasks & Productivity</h3>
-        <Button onClick={handleAddTask} className="bg-primary hover:bg-primary/90">
-          <Plus className="w-4 h-4 mr-2" />
-          Add Task
-        </Button>
+        <div className="flex gap-2">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              placeholder="Search tasks..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 h-9 w-64"
+            />
+          </div>
+          <Button onClick={handleAddTask} className="bg-primary hover:bg-primary/90">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Task
+          </Button>
+        </div>
       </div>
 
       <div className="overflow-x-auto border rounded-xl border-border max-h-[600px] overflow-y-auto">
@@ -46,7 +64,7 @@ export function TasksAdmin() {
             </tr>
           </thead>
           <tbody className="bg-card">
-            {tasks.map((t) => (
+            {filteredTasks.map((t) => (
               <tr key={t.id} className="border-t border-border">
                 <td className="p-2">
                   <Input
