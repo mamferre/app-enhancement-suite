@@ -271,30 +271,64 @@ export const CSI_DIVISIONS: CSIDivision[] = [
 ];
 
 // Mapping from internal categories to CSI codes
+// Aligned with BCIS (Building Cost Information Service) UK work sections
+// CSI MasterFormat is US-based but widely used; mappings correspond to BCIS equivalents
 export const CATEGORY_TO_CSI: Record<string, string> = {
-  // Materials categories
-  flooring: "09 60 00",
-  paint: "09 90 00",
-  electrical: "26 50 00",
-  tile: "09 30 00",
-  external: "32 10 00",
-  plumbing: "22 40 00",
-  insulation: "07 20 00",
-  kitchen: "12 30 00",
-  windows: "08 50 00",
-  roofing: "07 30 00",
-  general: "06 10 00",
-  hvac: "23 50 00",
+  // ========== FINISHES (CSI Division 09) ==========
+  flooring: "09 60 00",     // BCIS: 2M Floor finishes
+  tile: "09 30 00",         // BCIS: 2M Wall finishes / Floor finishes
+  paint: "09 90 00",        // BCIS: 2M Decoration
+  plastering: "09 20 00",   // BCIS: 2K In situ finishes
   
-  // Task categories
-  lighting: "26 50 00",
-  bathroom: "22 40 00",
-  carpentry: "06 20 00",
-  demolition: "02 40 00",
-  plastering: "09 20 00",
-  masonry: "04 20 00",
-  certification: "01 40 00",
-  security: "28 30 00",
+  // ========== SERVICES - ELECTRICAL (CSI Division 26-27) ==========
+  electrical: "26 20 00",   // BCIS: 5N Electrical installations
+  lighting: "26 50 00",     // BCIS: 5N Electrical installations - Lighting
+  
+  // ========== SERVICES - MECHANICAL (CSI Division 22-23) ==========
+  plumbing: "22 40 00",     // BCIS: 5L Sanitary installations
+  bathroom: "22 40 00",     // BCIS: 5L Sanitary installations
+  hvac: "23 50 00",         // BCIS: 5H Heating installations
+  
+  // ========== OPENINGS (CSI Division 08) ==========
+  windows: "08 50 00",      // BCIS: 2H Windows
+  doors: "08 10 00",        // BCIS: 2G Internal doors / 2L External doors
+  
+  // ========== THERMAL & MOISTURE PROTECTION (CSI Division 07) ==========
+  insulation: "07 20 00",   // BCIS: 2F Insulation
+  roofing: "07 30 00",      // BCIS: 2J Roof coverings
+  waterproofing: "07 10 00", // BCIS: 2E Damp-proofing
+  
+  // ========== STRUCTURE (CSI Division 03-06) ==========
+  general: "06 10 00",      // BCIS: 2C Frame - Carpentry
+  carpentry: "06 20 00",    // BCIS: 2C Frame - Finish carpentry
+  masonry: "04 20 00",      // BCIS: 2A Substructure / 2D Walls
+  concrete: "03 30 00",     // BCIS: 2A Substructure
+  structural: "05 10 00",   // BCIS: 2C Frame - Structural steel
+  
+  // ========== EXTERNAL WORKS (CSI Division 31-32) ==========
+  external: "32 10 00",     // BCIS: 8A Site works - Paving
+  groundwork: "31 20 00",   // BCIS: 8A Site works - Excavation
+  landscaping: "32 90 00",  // BCIS: 8A Site works - Planting
+  drainage: "33 30 00",     // BCIS: 8B Drainage
+  
+  // ========== FURNISHINGS (CSI Division 12) ==========
+  kitchen: "12 30 00",      // BCIS: 4A Fittings - Kitchen
+  furniture: "12 50 00",    // BCIS: 4A Fittings
+  
+  // ========== DEMOLITION & EXISTING CONDITIONS (CSI Division 02) ==========
+  demolition: "02 40 00",   // BCIS: 0C Demolition / Alterations
+  
+  // ========== SPECIALTIES & EQUIPMENT (CSI Division 10-11) ==========
+  equipment: "11 30 00",    // BCIS: 5 Services equipment
+  
+  // ========== SAFETY & SECURITY (CSI Division 28) ==========
+  security: "28 30 00",     // BCIS: 5Q Alarm installations
+  fire: "21 10 00",         // BCIS: 5G Fire suppression
+  
+  // ========== GENERAL REQUIREMENTS (CSI Division 01) ==========
+  certification: "01 40 00", // BCIS: Preliminaries - Testing & Certification
+  preliminaries: "01 10 00", // BCIS: 0A Preliminaries
+  management: "01 30 00",   // BCIS: 0A Preliminaries - Management
 };
 
 // Get CSI division details from code
