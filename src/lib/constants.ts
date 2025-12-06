@@ -497,58 +497,59 @@ export const DEFAULT_TASKS: Task[] = [
   { id: 't155', name: 'Airtightness test', category: 'certification', unitType: 'certificate', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r22', unitRate: 350, linkedMaterials: [], csiCode: '01 40 00' },
   
   // ========== SECURITY & FIRE ==========
-  { id: 't160', name: 'Install fire alarm system', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 1, roleId: 'r26', unitRate: 850, linkedMaterials: [] },
-  { id: 't161', name: 'Install CCTV system', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 1, roleId: 'r27', unitRate: 950, linkedMaterials: [] },
-  { id: 't162', name: 'Install intruder alarm', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 1, roleId: 'r27', unitRate: 750, linkedMaterials: [] },
-  { id: 't163', name: 'Install fire door', category: 'security', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 285, linkedMaterials: ['m37e'] },
-  { id: 't164', name: 'Install emergency lighting', category: 'security', unitType: 'fitting', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r3', unitRate: 95, linkedMaterials: [] },
+  // ========== SECURITY (CSI 28 - Electronic Safety & Security) ==========
+  { id: 't160', name: 'Install fire alarm system', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 1, roleId: 'r26', unitRate: 850, linkedMaterials: [], csiCode: '28 31 00' },
+  { id: 't161', name: 'Install CCTV system', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 1, roleId: 'r27', unitRate: 950, linkedMaterials: [], csiCode: '28 23 00' },
+  { id: 't162', name: 'Install intruder alarm', category: 'security', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 1, roleId: 'r27', unitRate: 750, linkedMaterials: [], csiCode: '28 13 00' },
+  { id: 't163', name: 'Install fire door', category: 'security', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 285, linkedMaterials: ['m37e'], csiCode: '08 14 00' },
+  { id: 't164', name: 'Install emergency lighting', category: 'security', unitType: 'fitting', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r3', unitRate: 95, linkedMaterials: [], csiCode: '26 56 00' },
   
-  // ========== ADDITIONAL ELECTRICAL ==========
-  { id: 't170', name: 'Full house rewire', category: 'lighting', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 40.0, crewSize: 2, roleId: 'r3', unitRate: 4500, linkedMaterials: [] },
-  { id: 't171', name: 'Install Velux window', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r8', unitRate: 650, linkedMaterials: ['m37b'] },
-  { id: 't172', name: 'Install bifold doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r9', unitRate: 1200, linkedMaterials: ['m37d'] },
-  { id: 't173', name: 'Install sliding patio doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r9', unitRate: 850, linkedMaterials: ['m37c'] },
+  // ========== ADDITIONAL ELECTRICAL (CSI 26 - Electrical) ==========
+  { id: 't170', name: 'Full house rewire', category: 'lighting', unitType: 'system', pricingMode: 'unit_rate', timePerUnit: 40.0, crewSize: 2, roleId: 'r3', unitRate: 4500, linkedMaterials: [], csiCode: '26 05 00' },
+  { id: 't171', name: 'Install Velux window', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r8', unitRate: 650, linkedMaterials: ['m37b'], csiCode: '08 62 00' },
+  { id: 't172', name: 'Install bifold doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r9', unitRate: 1200, linkedMaterials: ['m37d'], csiCode: '08 33 00' },
+  { id: 't173', name: 'Install sliding patio doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r9', unitRate: 850, linkedMaterials: ['m37c'], csiCode: '08 32 00' },
   
-  // ========== POCKET DOORS ==========
-  { id: 't200', name: 'Install single pocket door (new opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r1', unitRate: 650, linkedMaterials: ['m37g', 'm37n', 'm37k'] },
-  { id: 't201', name: 'Install single pocket door (existing opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r1', unitRate: 480, linkedMaterials: ['m37g', 'm37n', 'm37k'] },
-  { id: 't202', name: 'Install double pocket door (new opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 12.0, crewSize: 2, roleId: 'r1', unitRate: 1150, linkedMaterials: ['m37i', 'm37n', 'm37k'] },
-  { id: 't203', name: 'Install double pocket door (existing opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 10.0, crewSize: 2, roleId: 'r1', unitRate: 950, linkedMaterials: ['m37i', 'm37n', 'm37k'] },
-  { id: 't204', name: 'Convert hinged door to pocket door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 10.0, crewSize: 2, roleId: 'r1', unitRate: 850, linkedMaterials: ['m37g', 'm37k'] },
-  { id: 't205', name: 'Install pocket door soft close mechanism', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37m'] },
-  { id: 't206', name: 'Install pocket door privacy lock', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r1', unitRate: 75, linkedMaterials: ['m37l'] },
-  { id: 't207', name: 'Replace pocket door panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 185, linkedMaterials: ['m37n'] },
-  { id: 't208', name: 'Install glass pocket door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 7.0, crewSize: 2, roleId: 'r1', unitRate: 720, linkedMaterials: ['m37g', 'm37p', 'm37k'] },
-  { id: 't209', name: 'Pocket door frame repair', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r1', unitRate: 225, linkedMaterials: [] },
-  { id: 't210', name: 'Pocket door track/runner replacement', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.0, crewSize: 1, roleId: 'r1', unitRate: 145, linkedMaterials: [] },
-  { id: 't211', name: 'Pocket door handle/pull replacement', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.5, crewSize: 1, roleId: 'r1', unitRate: 55, linkedMaterials: ['m37k'] },
+  // ========== POCKET DOORS (CSI 08 - Openings / Doors) ==========
+  { id: 't200', name: 'Install single pocket door (new opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r1', unitRate: 650, linkedMaterials: ['m37g', 'm37n', 'm37k'], csiCode: '08 14 33' },
+  { id: 't201', name: 'Install single pocket door (existing opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 6.0, crewSize: 2, roleId: 'r1', unitRate: 480, linkedMaterials: ['m37g', 'm37n', 'm37k'], csiCode: '08 14 33' },
+  { id: 't202', name: 'Install double pocket door (new opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 12.0, crewSize: 2, roleId: 'r1', unitRate: 1150, linkedMaterials: ['m37i', 'm37n', 'm37k'], csiCode: '08 14 33' },
+  { id: 't203', name: 'Install double pocket door (existing opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 10.0, crewSize: 2, roleId: 'r1', unitRate: 950, linkedMaterials: ['m37i', 'm37n', 'm37k'], csiCode: '08 14 33' },
+  { id: 't204', name: 'Convert hinged door to pocket door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 10.0, crewSize: 2, roleId: 'r1', unitRate: 850, linkedMaterials: ['m37g', 'm37k'], csiCode: '08 14 33' },
+  { id: 't205', name: 'Install pocket door soft close mechanism', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37m'], csiCode: '08 71 00' },
+  { id: 't206', name: 'Install pocket door privacy lock', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r1', unitRate: 75, linkedMaterials: ['m37l'], csiCode: '08 71 00' },
+  { id: 't207', name: 'Replace pocket door panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 185, linkedMaterials: ['m37n'], csiCode: '08 14 33' },
+  { id: 't208', name: 'Install glass pocket door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 7.0, crewSize: 2, roleId: 'r1', unitRate: 720, linkedMaterials: ['m37g', 'm37p', 'm37k'], csiCode: '08 14 33' },
+  { id: 't209', name: 'Pocket door frame repair', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r1', unitRate: 225, linkedMaterials: [], csiCode: '08 14 33' },
+  { id: 't210', name: 'Pocket door track/runner replacement', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.0, crewSize: 1, roleId: 'r1', unitRate: 145, linkedMaterials: [], csiCode: '08 71 00' },
+  { id: 't211', name: 'Pocket door handle/pull replacement', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.5, crewSize: 1, roleId: 'r1', unitRate: 55, linkedMaterials: ['m37k'], csiCode: '08 71 00' },
   
-  // ========== BI-FOLD INTERNAL DOORS ==========
-  { id: 't220', name: 'Install bi-fold door 2 panel (closet)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 145, linkedMaterials: ['m37s', 'm37ab', 'm37ad'] },
-  { id: 't221', name: 'Install bi-fold door 3 panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.0, crewSize: 1, roleId: 'r1', unitRate: 185, linkedMaterials: ['m37u', 'm37ab', 'm37ad'] },
-  { id: 't222', name: 'Install bi-fold door 4 panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 225, linkedMaterials: ['m37v', 'm37ab', 'm37ad'] },
-  { id: 't223', name: 'Install bi-fold door 6 panel (wide opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.5, crewSize: 2, roleId: 'r1', unitRate: 320, linkedMaterials: ['m37w', 'm37ab', 'm37ad'] },
-  { id: 't224', name: 'Install bi-fold louvered closet doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 135, linkedMaterials: ['m37x', 'm37ab', 'm37ad'] },
-  { id: 't225', name: 'Install bi-fold glass panel door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 245, linkedMaterials: ['m37aa', 'm37ab', 'm37ad'] },
-  { id: 't226', name: 'Replace bi-fold door panels', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37y'] },
-  { id: 't227', name: 'Replace bi-fold track system', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 125, linkedMaterials: ['m37ab'] },
-  { id: 't228', name: 'Install bi-fold door frame kit', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37ag'] },
-  { id: 't229', name: 'Repair/adjust bi-fold door hardware', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r1', unitRate: 65, linkedMaterials: ['m37ad'] },
-  { id: 't230', name: 'Convert hinged door to bi-fold', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r1', unitRate: 275, linkedMaterials: ['m37t', 'm37ab', 'm37ad', 'm37ag'] },
-  { id: 't231', name: 'Install bi-fold wardrobe doors (pair)', category: 'windows', unitType: 'pair', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 195, linkedMaterials: ['m37t', 'm37ab', 'm37ad'] },
+  // ========== BI-FOLD INTERNAL DOORS (CSI 08 - Openings / Folding Doors) ==========
+  { id: 't220', name: 'Install bi-fold door 2 panel (closet)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 145, linkedMaterials: ['m37s', 'm37ab', 'm37ad'], csiCode: '08 33 23' },
+  { id: 't221', name: 'Install bi-fold door 3 panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.0, crewSize: 1, roleId: 'r1', unitRate: 185, linkedMaterials: ['m37u', 'm37ab', 'm37ad'], csiCode: '08 33 23' },
+  { id: 't222', name: 'Install bi-fold door 4 panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 225, linkedMaterials: ['m37v', 'm37ab', 'm37ad'], csiCode: '08 33 23' },
+  { id: 't223', name: 'Install bi-fold door 6 panel (wide opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.5, crewSize: 2, roleId: 'r1', unitRate: 320, linkedMaterials: ['m37w', 'm37ab', 'm37ad'], csiCode: '08 33 23' },
+  { id: 't224', name: 'Install bi-fold louvered closet doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 135, linkedMaterials: ['m37x', 'm37ab', 'm37ad'], csiCode: '08 33 23' },
+  { id: 't225', name: 'Install bi-fold glass panel door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 245, linkedMaterials: ['m37aa', 'm37ab', 'm37ad'], csiCode: '08 33 23' },
+  { id: 't226', name: 'Replace bi-fold door panels', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37y'], csiCode: '08 33 23' },
+  { id: 't227', name: 'Replace bi-fold track system', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 125, linkedMaterials: ['m37ab'], csiCode: '08 71 00' },
+  { id: 't228', name: 'Install bi-fold door frame kit', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37ag'], csiCode: '08 33 23' },
+  { id: 't229', name: 'Repair/adjust bi-fold door hardware', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r1', unitRate: 65, linkedMaterials: ['m37ad'], csiCode: '08 71 00' },
+  { id: 't230', name: 'Convert hinged door to bi-fold', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r1', unitRate: 275, linkedMaterials: ['m37t', 'm37ab', 'm37ad', 'm37ag'], csiCode: '08 33 23' },
+  { id: 't231', name: 'Install bi-fold wardrobe doors (pair)', category: 'windows', unitType: 'pair', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 195, linkedMaterials: ['m37t', 'm37ab', 'm37ad'], csiCode: '08 33 23' },
   
-  // ========== ADDITIONAL ROOFING ==========
-  { id: 't180', name: 'Install natural slate roof', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.40, crewSize: 2, roleId: 'r8', unitRate: 95, linkedMaterials: ['m42a'] },
-  { id: 't181', name: 'EPDM flat roof installation', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r8', unitRate: 65, linkedMaterials: ['m42f'] },
-  { id: 't182', name: 'GRP fibreglass flat roof', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r8', unitRate: 85, linkedMaterials: ['m42g'] },
-  { id: 't183', name: 'Install roof window flashing', category: 'roofing', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r8', unitRate: 145, linkedMaterials: [] },
+  // ========== ADDITIONAL ROOFING (CSI 07 - Thermal & Moisture Protection) ==========
+  { id: 't180', name: 'Install natural slate roof', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.40, crewSize: 2, roleId: 'r8', unitRate: 95, linkedMaterials: ['m42a'], csiCode: '07 31 26' },
+  { id: 't181', name: 'EPDM flat roof installation', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r8', unitRate: 65, linkedMaterials: ['m42f'], csiCode: '07 53 23' },
+  { id: 't182', name: 'GRP fibreglass flat roof', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r8', unitRate: 85, linkedMaterials: ['m42g'], csiCode: '07 54 00' },
+  { id: 't183', name: 'Install roof window flashing', category: 'roofing', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r8', unitRate: 145, linkedMaterials: [], csiCode: '07 62 00' },
   
-  // ========== GROUNDWORKS ==========
-  { id: 't190', name: 'Excavate foundations', category: 'groundwork', unitType: 'm³', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r36', unitRate: 45, linkedMaterials: [] },
-  { id: 't191', name: 'Install drainage (100mm)', category: 'groundwork', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.30, crewSize: 2, roleId: 'r11', unitRate: 55, linkedMaterials: [] },
-  { id: 't192', name: 'Install soakaway', category: 'groundwork', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r11', unitRate: 850, linkedMaterials: [] },
-  { id: 't193', name: 'Install septic tank', category: 'groundwork', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 16.0, crewSize: 3, roleId: 'r11', unitRate: 2500, linkedMaterials: [] },
-  { id: 't194', name: 'Install driveway drainage channel', category: 'groundwork', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r11', unitRate: 65, linkedMaterials: ['m15j'] },
+  // ========== GROUNDWORKS (CSI 31 - Earthwork / CSI 33 - Utilities) ==========
+  { id: 't190', name: 'Excavate foundations', category: 'groundwork', unitType: 'm³', pricingMode: 'productivity', timePerUnit: 0.25, crewSize: 2, roleId: 'r36', unitRate: 45, linkedMaterials: [], csiCode: '31 23 00' },
+  { id: 't191', name: 'Install drainage (100mm)', category: 'groundwork', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.30, crewSize: 2, roleId: 'r11', unitRate: 55, linkedMaterials: [], csiCode: '33 41 00' },
+  { id: 't192', name: 'Install soakaway', category: 'groundwork', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 8.0, crewSize: 2, roleId: 'r11', unitRate: 850, linkedMaterials: [], csiCode: '33 46 00' },
+  { id: 't193', name: 'Install septic tank', category: 'groundwork', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 16.0, crewSize: 3, roleId: 'r11', unitRate: 2500, linkedMaterials: [], csiCode: '33 36 00' },
+  { id: 't194', name: 'Install driveway drainage channel', category: 'groundwork', unitType: 'linear m', pricingMode: 'productivity', timePerUnit: 0.35, crewSize: 2, roleId: 'r11', unitRate: 65, linkedMaterials: ['m15j'], csiCode: '33 41 00' },
 ];
 
 export const PROPERTY_TYPES = [
