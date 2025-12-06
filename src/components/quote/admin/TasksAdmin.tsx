@@ -6,10 +6,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useQuoteStore } from '@/lib/store';
 import { QUOTE_TYPES, UNIT_TYPES } from '@/lib/constants';
 import { QuoteTypeId } from '@/lib/types';
+import { SortableHeader, SortDirection, useSorting } from './SortableHeader';
 
 export function TasksAdmin() {
   const { tasks, addTask, updateTask, deleteTask } = useQuoteStore();
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortKey, setSortKey] = useState<string | null>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>(null);
+  const { sortItems } = useSorting(tasks);
 
   const handleAddTask = () => {
     addTask({
@@ -25,7 +29,27 @@ export function TasksAdmin() {
     });
   };
 
-  const filteredTasks = tasks.filter(t =>
+  const handleSort = (key: string) => {
+    if (sortKey === key) {
+      if (sortDirection === 'asc') {
+        setSortDirection('desc');
+      } else if (sortDirection === 'desc') {
+        setSortKey(null);
+        setSortDirection(null);
+      }
+    } else {
+      setSortKey(key);
+      setSortDirection('asc');
+    }
+  };
+
+  const sortedTasks = sortItems(sortKey, sortDirection, {
+    name: (t) => t.name,
+    category: (t) => t.category,
+    unitType: (t) => t.unitType,
+    pricingMode: (t) => t.pricingMode,
+    rate: (t) => t.pricingMode === 'unit_rate' ? t.unitRate : t.timePerUnit,
+  }).filter(t =>
     t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     t.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
@@ -55,16 +79,16 @@ export function TasksAdmin() {
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-muted z-10">
             <tr>
-              <th className="text-left p-3 font-semibold text-muted-foreground">Task Name</th>
-              <th className="text-left p-3 font-semibold text-muted-foreground">Category</th>
-              <th className="text-left p-3 font-semibold text-muted-foreground">Unit</th>
-              <th className="text-left p-3 font-semibold text-muted-foreground">Mode</th>
-              <th className="text-right p-3 font-semibold text-muted-foreground">Rate/Time</th>
+              <SortableHeader label="Task Name" sortKey="name" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Category" sortKey="category" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Unit" sortKey="unitType" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Mode" sortKey="pricingMode" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Rate/Time" sortKey="rate" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
               <th className="p-3 w-10"></th>
             </tr>
           </thead>
           <tbody className="bg-card">
-            {filteredTasks.map((t) => (
+            {sortedTasks.map((t) => (
               <tr key={t.id} className="border-t border-border">
                 <td className="p-2">
                   <Input
