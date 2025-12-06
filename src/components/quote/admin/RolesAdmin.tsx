@@ -3,10 +3,14 @@ import { Plus, Trash2, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useQuoteStore } from '@/lib/store';
+import { SortableHeader, SortDirection, useSorting } from './SortableHeader';
 
 export function RolesAdmin() {
   const { roles, addRole, updateRole, deleteRole } = useQuoteStore();
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortKey, setSortKey] = useState<string | null>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>(null);
+  const { sortItems } = useSorting(roles);
 
   const handleAddRole = () => {
     addRole({
@@ -16,7 +20,32 @@ export function RolesAdmin() {
     });
   };
 
-  const filteredRoles = roles.filter(r =>
+  const handleSort = (key: string) => {
+    if (sortKey === key) {
+      if (sortDirection === 'asc') {
+        setSortDirection('desc');
+      } else if (sortDirection === 'desc') {
+        setSortKey(null);
+        setSortDirection(null);
+      }
+    } else {
+      setSortKey(key);
+      setSortDirection('asc');
+    }
+  };
+
+  const getMargin = (r: typeof roles[0]) => {
+    return r.hourlyRateSell > 0 
+      ? ((r.hourlyRateSell - r.hourlyRateCost) / r.hourlyRateSell * 100)
+      : 0;
+  };
+
+  const sortedRoles = sortItems(sortKey, sortDirection, {
+    name: (r) => r.name,
+    hourlyRateSell: (r) => r.hourlyRateSell,
+    hourlyRateCost: (r) => r.hourlyRateCost,
+    margin: (r) => getMargin(r),
+  }).filter(r =>
     r.name.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
@@ -45,18 +74,16 @@ export function RolesAdmin() {
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-muted">
-              <th className="text-left p-3 font-semibold text-muted-foreground">Role Name</th>
-              <th className="text-right p-3 font-semibold text-muted-foreground">Sell Rate (€/hr)</th>
-              <th className="text-right p-3 font-semibold text-muted-foreground">Cost Rate (€/hr)</th>
-              <th className="text-right p-3 font-semibold text-muted-foreground">Margin</th>
+              <SortableHeader label="Role Name" sortKey="name" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Sell Rate (€/hr)" sortKey="hourlyRateSell" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
+              <SortableHeader label="Cost Rate (€/hr)" sortKey="hourlyRateCost" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
+              <SortableHeader label="Margin" sortKey="margin" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
               <th className="p-3 w-10"></th>
             </tr>
           </thead>
           <tbody className="bg-card">
-            {filteredRoles.map((r) => {
-              const margin = r.hourlyRateSell > 0 
-                ? ((r.hourlyRateSell - r.hourlyRateCost) / r.hourlyRateSell * 100).toFixed(0) 
-                : '0';
+            {sortedRoles.map((r) => {
+              const margin = getMargin(r).toFixed(0);
               
               return (
                 <tr key={r.id} className="border-t border-border">

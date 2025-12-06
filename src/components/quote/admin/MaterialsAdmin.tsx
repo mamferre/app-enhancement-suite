@@ -6,10 +6,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Checkbox } from '@/components/ui/checkbox';
 import { useQuoteStore } from '@/lib/store';
 import { MATERIAL_CATEGORIES, PURCHASE_UNITS } from '@/lib/constants';
+import { SortableHeader, SortDirection, useSorting } from './SortableHeader';
 
 export function MaterialsAdmin() {
   const { materials, addMaterial, updateMaterial, deleteMaterial } = useQuoteStore();
   const [searchQuery, setSearchQuery] = useState('');
+  const [sortKey, setSortKey] = useState<string | null>(null);
+  const [sortDirection, setSortDirection] = useState<SortDirection>(null);
+  const { sortItems } = useSorting(materials);
 
   const handleAddMaterial = () => {
     addMaterial({
@@ -25,7 +29,36 @@ export function MaterialsAdmin() {
     });
   };
 
+  const handleSort = (key: string) => {
+    if (sortKey === key) {
+      if (sortDirection === 'asc') {
+        setSortDirection('desc');
+      } else if (sortDirection === 'desc') {
+        setSortKey(null);
+        setSortDirection(null);
+      }
+    } else {
+      setSortKey(key);
+      setSortDirection('asc');
+    }
+  };
+
   const filteredMaterials = materials.filter(m =>
+    m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    m.category.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  const sortedMaterials = sortItems(sortKey, sortDirection, {
+    category: (m) => m.category,
+    name: (m) => m.name,
+    unit: (m) => m.unit,
+    costPrice: (m) => m.costPrice,
+    sellPrice: (m) => m.sellPrice,
+    wasteFactor: (m) => m.wasteFactor,
+    purchaseUnit: (m) => m.purchaseUnit,
+    coveragePerPack: (m) => m.coveragePerPack,
+    isActive: (m) => m.isActive,
+  }).filter(m =>
     m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
     m.category.toLowerCase().includes(searchQuery.toLowerCase())
   );
@@ -55,20 +88,20 @@ export function MaterialsAdmin() {
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-muted">
-              <th className="text-left p-3 font-semibold text-muted-foreground">Category</th>
-              <th className="text-left p-3 font-semibold text-muted-foreground">Name</th>
-              <th className="text-left p-3 font-semibold text-muted-foreground">Unit</th>
-              <th className="text-right p-3 font-semibold text-muted-foreground">Cost €</th>
-              <th className="text-right p-3 font-semibold text-muted-foreground">Sell €</th>
-              <th className="text-right p-3 font-semibold text-muted-foreground">Waste %</th>
-              <th className="text-left p-3 font-semibold text-muted-foreground">Pack Type</th>
-              <th className="text-right p-3 font-semibold text-muted-foreground">Coverage</th>
-              <th className="text-center p-3 font-semibold text-muted-foreground">Active</th>
+              <SortableHeader label="Category" sortKey="category" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Name" sortKey="name" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Unit" sortKey="unit" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Cost €" sortKey="costPrice" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
+              <SortableHeader label="Sell €" sortKey="sellPrice" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
+              <SortableHeader label="Waste %" sortKey="wasteFactor" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
+              <SortableHeader label="Pack Type" sortKey="purchaseUnit" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
+              <SortableHeader label="Coverage" sortKey="coveragePerPack" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
+              <SortableHeader label="Active" sortKey="isActive" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="center" />
               <th className="p-3 w-10"></th>
             </tr>
           </thead>
           <tbody className="bg-card">
-            {filteredMaterials.map((m) => (
+            {sortedMaterials.map((m) => (
               <tr key={m.id} className="border-t border-border">
                 <td className="p-2">
                   <Select
