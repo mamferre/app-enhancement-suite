@@ -8,6 +8,7 @@ import { QUOTE_TYPES } from '@/lib/constants';
 import { toast } from 'sonner';
 import { GroupingMode, GROUPING_OPTIONS, groupLineItems } from '@/lib/quoteGrouping';
 import { getTradeMethodology, getProjectInclusions, getProjectExclusions } from '@/lib/scopeMethodology';
+import { CostBreakdownChart } from '../CostBreakdownChart';
 
 export function PreviewStep() {
   const { 
@@ -387,6 +388,11 @@ export function PreviewStep() {
               )}
             </ul>
           </div>
+        </div>
+
+        {/* Cost Breakdown Chart */}
+        <div className="mb-8">
+          <CostBreakdownChart lineItems={quoteLineItems} quoteSettings={quoteSettings} />
         </div>
 
         {/* Items Table - Organized by Selected Grouping */}
