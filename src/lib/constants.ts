@@ -195,6 +195,23 @@ export const DEFAULT_MATERIALS: Material[] = [
   { id: 'm37q', category: 'windows', name: 'Pocket Door Frame Timber 100mm Wall', unit: 'piece', costPrice: 145, sellPrice: 235, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
   { id: 'm37r', category: 'windows', name: 'Pocket Door Frame Metal 100mm Wall', unit: 'piece', costPrice: 185, sellPrice: 295, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
   
+  // ========== BI-FOLD INTERNAL DOORS ==========
+  { id: 'm37s', category: 'windows', name: 'Bi-Fold Door 2 Panel (610mm opening)', unit: 'piece', costPrice: 85, sellPrice: 145, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37t', category: 'windows', name: 'Bi-Fold Door 2 Panel (762mm opening)', unit: 'piece', costPrice: 95, sellPrice: 158, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37u', category: 'windows', name: 'Bi-Fold Door 3 Panel (915mm opening)', unit: 'piece', costPrice: 125, sellPrice: 205, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37v', category: 'windows', name: 'Bi-Fold Door 4 Panel (1220mm opening)', unit: 'piece', costPrice: 155, sellPrice: 255, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37w', category: 'windows', name: 'Bi-Fold Door 6 Panel (1830mm opening)', unit: 'piece', costPrice: 195, sellPrice: 320, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37x', category: 'windows', name: 'Bi-Fold Door Louvered Pine', unit: 'piece', costPrice: 75, sellPrice: 125, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37y', category: 'windows', name: 'Bi-Fold Door Primed White', unit: 'piece', costPrice: 95, sellPrice: 158, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37z', category: 'windows', name: 'Bi-Fold Door Oak Veneer', unit: 'piece', costPrice: 135, sellPrice: 218, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37aa', category: 'windows', name: 'Bi-Fold Door Frosted Glass Panel', unit: 'piece', costPrice: 165, sellPrice: 268, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37ab', category: 'windows', name: 'Bi-Fold Track Kit Top Hung', unit: 'piece', costPrice: 28, sellPrice: 48, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37ac', category: 'windows', name: 'Bi-Fold Track Kit Bottom Rolling', unit: 'piece', costPrice: 32, sellPrice: 55, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37ad', category: 'windows', name: 'Bi-Fold Hardware Set (Hinges/Pivots)', unit: 'piece', costPrice: 18, sellPrice: 32, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37ae', category: 'windows', name: 'Bi-Fold Door Knob/Pull Handle', unit: 'piece', costPrice: 8, sellPrice: 15, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37af', category: 'windows', name: 'Bi-Fold Magnetic Door Catch', unit: 'piece', costPrice: 4, sellPrice: 8, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  { id: 'm37ag', category: 'windows', name: 'Bi-Fold Door Frame Kit', unit: 'piece', costPrice: 45, sellPrice: 78, wasteFactor: 0, isActive: true, purchaseUnit: 'unit', coveragePerPack: 1 },
+  
   // ========== ROOFING ==========
   { id: 'm38', category: 'roofing', name: 'Concrete Roof Tile Marley', unit: 'm²', costPrice: 18, sellPrice: 32, wasteFactor: 10, isActive: true, purchaseUnit: 'pallet', coveragePerPack: 20 },
   { id: 'm39', category: 'roofing', name: 'Roofing Felt 1F Type', unit: 'm²', costPrice: 5, sellPrice: 10, wasteFactor: 5, isActive: true, purchaseUnit: 'roll', coveragePerPack: 20 },
@@ -505,6 +522,20 @@ export const DEFAULT_TASKS: Task[] = [
   { id: 't209', name: 'Pocket door frame repair', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r1', unitRate: 225, linkedMaterials: [] },
   { id: 't210', name: 'Pocket door track/runner replacement', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.0, crewSize: 1, roleId: 'r1', unitRate: 145, linkedMaterials: [] },
   { id: 't211', name: 'Pocket door handle/pull replacement', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.5, crewSize: 1, roleId: 'r1', unitRate: 55, linkedMaterials: ['m37k'] },
+  
+  // ========== BI-FOLD INTERNAL DOORS ==========
+  { id: 't220', name: 'Install bi-fold door 2 panel (closet)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 145, linkedMaterials: ['m37s', 'm37ab', 'm37ad'] },
+  { id: 't221', name: 'Install bi-fold door 3 panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.0, crewSize: 1, roleId: 'r1', unitRate: 185, linkedMaterials: ['m37u', 'm37ab', 'm37ad'] },
+  { id: 't222', name: 'Install bi-fold door 4 panel', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 225, linkedMaterials: ['m37v', 'm37ab', 'm37ad'] },
+  { id: 't223', name: 'Install bi-fold door 6 panel (wide opening)', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.5, crewSize: 2, roleId: 'r1', unitRate: 320, linkedMaterials: ['m37w', 'm37ab', 'm37ad'] },
+  { id: 't224', name: 'Install bi-fold louvered closet doors', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 135, linkedMaterials: ['m37x', 'm37ab', 'm37ad'] },
+  { id: 't225', name: 'Install bi-fold glass panel door', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 245, linkedMaterials: ['m37aa', 'm37ab', 'm37ad'] },
+  { id: 't226', name: 'Replace bi-fold door panels', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37y'] },
+  { id: 't227', name: 'Replace bi-fold track system', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.5, crewSize: 1, roleId: 'r1', unitRate: 125, linkedMaterials: ['m37ab'] },
+  { id: 't228', name: 'Install bi-fold door frame kit', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 1.0, crewSize: 1, roleId: 'r1', unitRate: 95, linkedMaterials: ['m37ag'] },
+  { id: 't229', name: 'Repair/adjust bi-fold door hardware', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 0.75, crewSize: 1, roleId: 'r1', unitRate: 65, linkedMaterials: ['m37ad'] },
+  { id: 't230', name: 'Convert hinged door to bi-fold', category: 'windows', unitType: 'piece', pricingMode: 'unit_rate', timePerUnit: 3.0, crewSize: 1, roleId: 'r1', unitRate: 275, linkedMaterials: ['m37t', 'm37ab', 'm37ad', 'm37ag'] },
+  { id: 't231', name: 'Install bi-fold wardrobe doors (pair)', category: 'windows', unitType: 'pair', pricingMode: 'unit_rate', timePerUnit: 2.5, crewSize: 1, roleId: 'r1', unitRate: 195, linkedMaterials: ['m37t', 'm37ab', 'm37ad'] },
   
   // ========== ADDITIONAL ROOFING ==========
   { id: 't180', name: 'Install natural slate roof', category: 'roofing', unitType: 'm²', pricingMode: 'productivity', timePerUnit: 0.40, crewSize: 2, roleId: 'r8', unitRate: 95, linkedMaterials: ['m42a'] },
