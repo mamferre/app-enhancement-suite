@@ -1,10 +1,12 @@
-import { Plus, Trash2 } from 'lucide-react';
+import { useState } from 'react';
+import { Plus, Trash2, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useQuoteStore } from '@/lib/store';
 
 export function RolesAdmin() {
   const { roles, addRole, updateRole, deleteRole } = useQuoteStore();
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleAddRole = () => {
     addRole({
@@ -14,14 +16,29 @@ export function RolesAdmin() {
     });
   };
 
+  const filteredRoles = roles.filter(r =>
+    r.name.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div>
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-xl font-bold text-foreground">Labour Roles & Rates</h3>
-        <Button onClick={handleAddRole} className="bg-primary hover:bg-primary/90">
-          <Plus className="w-4 h-4 mr-2" />
-          Add Role
-        </Button>
+        <div className="flex gap-2">
+          <div className="relative">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input
+              placeholder="Search roles..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="pl-9 h-9 w-64"
+            />
+          </div>
+          <Button onClick={handleAddRole} className="bg-primary hover:bg-primary/90">
+            <Plus className="w-4 h-4 mr-2" />
+            Add Role
+          </Button>
+        </div>
       </div>
 
       <div className="overflow-x-auto border rounded-xl border-border">
@@ -36,7 +53,7 @@ export function RolesAdmin() {
             </tr>
           </thead>
           <tbody className="bg-card">
-            {roles.map((r) => {
+            {filteredRoles.map((r) => {
               const margin = r.hourlyRateSell > 0 
                 ? ((r.hourlyRateSell - r.hourlyRateCost) / r.hourlyRateSell * 100).toFixed(0) 
                 : '0';
