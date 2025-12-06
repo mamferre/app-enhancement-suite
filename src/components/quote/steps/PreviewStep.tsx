@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { ChevronLeft, Printer, Download, Copy, Edit2, Check, X, Image as ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { useQuoteStore, calculateTotals, formatCurrency } from '@/lib/store';
 import { QUOTE_TYPES } from '@/lib/constants';
 import { toast } from 'sonner';
+import { getCSIDivision, getCSICodeFromCategory } from '@/lib/csiDivisions';
 
 export function PreviewStep() {
   const { 
@@ -25,7 +26,31 @@ export function PreviewStep() {
   const today = new Date().toLocaleDateString('en-IE');
   const expiryDate = new Date(Date.now() + quoteSettings.quoteValidityDays * 24 * 60 * 60 * 1000).toLocaleDateString('en-IE');
 
-  // Group items by room
+  // Group items by CSI division
+  const csiGroups = useMemo(() => {
+    const groups: Record<string, { divisionName: string; divisionCode: string; items: typeof quoteLineItems }> = {};
+    
+    quoteLineItems.forEach(item => {
+      const csiCode = item.csiCode || getCSICodeFromCategory(item.category || 'general');
+      const divisionCode = csiCode.substring(0, 2);
+      const division = getCSIDivision(divisionCode);
+      const key = divisionCode;
+      
+      if (!groups[key]) {
+        groups[key] = {
+          divisionCode,
+          divisionName: division?.name || 'General Requirements',
+          items: []
+        };
+      }
+      groups[key].items.push(item);
+    });
+    
+    // Sort by division code
+    return Object.values(groups).sort((a, b) => a.divisionCode.localeCompare(b.divisionCode));
+  }, [quoteLineItems]);
+
+  // Also keep room groups for reference within each CSI section
   const roomGroups: Record<string, typeof quoteLineItems> = {};
   quoteLineItems.forEach(item => {
     if (!roomGroups[item.roomName]) {
@@ -314,63 +339,79 @@ export function PreviewStep() {
           </p>
         </div>
 
-        {/* Items Table */}
+        {/* Items Table - Organized by CSI Division */}
         <div className="mb-8">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b-2 border-border">
-                <th className="text-left py-3 text-xs font-bold text-muted-foreground uppercase">Description of Works</th>
-                <th className="text-right py-3 text-xs font-bold text-muted-foreground uppercase w-32">Amount</th>
-              </tr>
-            </thead>
-            <tbody>
-              {Object.entries(roomGroups).map(([roomName, items]) => (
-                <React.Fragment key={roomName}>
-                  <tr>
-                    <td colSpan={2} className="pt-4 pb-2 font-bold text-foreground bg-muted/50">
-                      <EditableText fieldId={`room-${roomName}`} value={roomName} />
-                    </td>
-                  </tr>
-                  {items.map(item => (
-                    <tr key={item.id} className="border-b border-border/50 group">
-                      <td className="py-3 pl-4 text-muted-foreground">
-                        <EditableText fieldId={`item-desc-${item.id}`} value={getItemDescription(item)} />
-                      </td>
-                      <td className="py-3 text-right text-foreground">
-                        {editingItem === item.id ? (
-                          <div className="flex items-center justify-end gap-1">
-                            <Input
-                              type="number"
-                              defaultValue={item.total.toFixed(2)}
-                              className="w-24 h-7 text-sm text-right"
-                              onKeyDown={(e) => {
-                                if (e.key === 'Enter') {
-                                  handleItemEdit(item.id, parseFloat((e.target as HTMLInputElement).value));
-                                }
-                                if (e.key === 'Escape') setEditingItem(null);
-                              }}
-                              autoFocus
-                            />
-                            <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setEditingItem(null)}>
-                              <X className="h-3 w-3" />
-                            </Button>
-                          </div>
-                        ) : (
-                          <span 
-                            className="cursor-pointer hover:bg-accent/50 rounded px-2 py-1 inline-flex items-center gap-1 no-print-hover"
-                            onClick={() => setEditingItem(item.id)}
-                          >
-                            {formatCurrency(item.total)}
-                            <Edit2 className="h-3 w-3 opacity-0 group-hover:opacity-50 no-print" />
-                          </span>
-                        )}
-                      </td>
+          <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">Schedule of Works (CSI Format)</p>
+          
+          {csiGroups.map((group) => {
+            const groupTotal = group.items.reduce((sum, item) => sum + item.total, 0);
+            
+            return (
+              <div key={group.divisionCode} className="mb-6">
+                {/* CSI Division Header */}
+                <div className="bg-muted/70 border-l-4 border-primary px-4 py-2 mb-2">
+                  <div className="flex justify-between items-center">
+                    <div className="flex items-center gap-3">
+                      <span className="font-mono text-sm font-bold text-primary">Division {group.divisionCode}</span>
+                      <span className="font-semibold text-foreground">{group.divisionName}</span>
+                    </div>
+                    <span className="font-semibold text-foreground">{formatCurrency(groupTotal)}</span>
+                  </div>
+                </div>
+                
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b border-border">
+                      <th className="text-left py-2 text-xs font-medium text-muted-foreground uppercase w-24">Location</th>
+                      <th className="text-left py-2 text-xs font-medium text-muted-foreground uppercase">Description of Works</th>
+                      <th className="text-right py-2 text-xs font-medium text-muted-foreground uppercase w-28">Amount</th>
                     </tr>
-                  ))}
-                </React.Fragment>
-              ))}
-            </tbody>
-          </table>
+                  </thead>
+                  <tbody>
+                    {group.items.map(item => (
+                      <tr key={item.id} className="border-b border-border/30 group">
+                        <td className="py-2 text-sm text-muted-foreground">
+                          {item.roomName}
+                        </td>
+                        <td className="py-2 text-foreground">
+                          <EditableText fieldId={`item-desc-${item.id}`} value={getItemDescription(item)} />
+                        </td>
+                        <td className="py-2 text-right text-foreground">
+                          {editingItem === item.id ? (
+                            <div className="flex items-center justify-end gap-1">
+                              <Input
+                                type="number"
+                                defaultValue={item.total.toFixed(2)}
+                                className="w-24 h-7 text-sm text-right"
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter') {
+                                    handleItemEdit(item.id, parseFloat((e.target as HTMLInputElement).value));
+                                  }
+                                  if (e.key === 'Escape') setEditingItem(null);
+                                }}
+                                autoFocus
+                              />
+                              <Button size="icon" variant="ghost" className="h-6 w-6" onClick={() => setEditingItem(null)}>
+                                <X className="h-3 w-3" />
+                              </Button>
+                            </div>
+                          ) : (
+                            <span 
+                              className="cursor-pointer hover:bg-accent/50 rounded px-2 py-1 inline-flex items-center gap-1 no-print-hover"
+                              onClick={() => setEditingItem(item.id)}
+                            >
+                              {formatCurrency(item.total)}
+                              <Edit2 className="h-3 w-3 opacity-0 group-hover:opacity-50 no-print" />
+                            </span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            );
+          })}
         </div>
 
         {/* Custom Notes */}
