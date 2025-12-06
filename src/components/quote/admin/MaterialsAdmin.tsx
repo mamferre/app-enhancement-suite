@@ -7,6 +7,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { useQuoteStore } from '@/lib/store';
 import { MATERIAL_CATEGORIES, PURCHASE_UNITS } from '@/lib/constants';
 import { SortableHeader, SortDirection, useSorting } from './SortableHeader';
+import { getCSICodeOptions, getCSICodeFromCategory } from '@/lib/csiDivisions';
 
 export function MaterialsAdmin() {
   const { materials, addMaterial, updateMaterial, deleteMaterial } = useQuoteStore();
@@ -14,6 +15,8 @@ export function MaterialsAdmin() {
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>(null);
   const { sortItems } = useSorting(materials);
+
+  const csiOptions = getCSICodeOptions();
 
   const handleAddMaterial = () => {
     addMaterial({
@@ -26,6 +29,7 @@ export function MaterialsAdmin() {
       isActive: true,
       purchaseUnit: 'unit',
       coveragePerPack: 1,
+      csiCode: '09 60 00',
     });
   };
 
@@ -49,6 +53,7 @@ export function MaterialsAdmin() {
   );
 
   const sortedMaterials = sortItems(sortKey, sortDirection, {
+    csiCode: (m) => m.csiCode || getCSICodeFromCategory(m.category),
     category: (m) => m.category,
     name: (m) => m.name,
     unit: (m) => m.unit,
@@ -60,7 +65,8 @@ export function MaterialsAdmin() {
     isActive: (m) => m.isActive,
   }).filter(m =>
     m.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    m.category.toLowerCase().includes(searchQuery.toLowerCase())
+    m.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (m.csiCode || '').toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -88,14 +94,14 @@ export function MaterialsAdmin() {
         <table className="w-full text-sm">
           <thead>
             <tr className="bg-muted">
+              <SortableHeader label="CSI Code" sortKey="csiCode" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
               <SortableHeader label="Category" sortKey="category" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
               <SortableHeader label="Name" sortKey="name" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
               <SortableHeader label="Unit" sortKey="unit" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
               <SortableHeader label="Cost €" sortKey="costPrice" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
               <SortableHeader label="Sell €" sortKey="sellPrice" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
               <SortableHeader label="Waste %" sortKey="wasteFactor" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
-              <SortableHeader label="Pack Type" sortKey="purchaseUnit" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
-              <SortableHeader label="Coverage" sortKey="coveragePerPack" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="right" />
+              <SortableHeader label="Pack" sortKey="purchaseUnit" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
               <SortableHeader label="Active" sortKey="isActive" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} align="center" />
               <th className="p-3 w-10"></th>
             </tr>
@@ -103,6 +109,23 @@ export function MaterialsAdmin() {
           <tbody className="bg-card">
             {sortedMaterials.map((m) => (
               <tr key={m.id} className="border-t border-border">
+                <td className="p-2">
+                  <Select
+                    value={m.csiCode || getCSICodeFromCategory(m.category)}
+                    onValueChange={(v) => updateMaterial(m.id, 'csiCode', v)}
+                  >
+                    <SelectTrigger className="h-8 text-xs w-28">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-80">
+                      {csiOptions.map(opt => (
+                        <SelectItem key={opt.value} value={opt.value} className="text-xs">
+                          {opt.value.substring(0, 5)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </td>
                 <td className="p-2">
                   <Select
                     value={m.category}
@@ -169,7 +192,7 @@ export function MaterialsAdmin() {
                     value={m.purchaseUnit}
                     onValueChange={(v) => updateMaterial(m.id, 'purchaseUnit', v)}
                   >
-                    <SelectTrigger className="h-8 text-xs w-24">
+                    <SelectTrigger className="h-8 text-xs w-20">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -178,16 +201,6 @@ export function MaterialsAdmin() {
                       ))}
                     </SelectContent>
                   </Select>
-                </td>
-                <td className="p-2">
-                  <Input
-                    type="number"
-                    step="0.1"
-                    value={m.coveragePerPack}
-                    onChange={(e) => updateMaterial(m.id, 'coveragePerPack', parseFloat(e.target.value) || 0)}
-                    className="h-8 text-xs w-20 text-right"
-                    placeholder="e.g. 2.2"
-                  />
                 </td>
                 <td className="p-2 text-center">
                   <Checkbox

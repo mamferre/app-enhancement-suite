@@ -7,6 +7,7 @@ import { useQuoteStore } from '@/lib/store';
 import { QUOTE_TYPES, UNIT_TYPES } from '@/lib/constants';
 import { QuoteTypeId } from '@/lib/types';
 import { SortableHeader, SortDirection, useSorting } from './SortableHeader';
+import { getCSICodeOptions, getCSICodeFromCategory } from '@/lib/csiDivisions';
 
 export function TasksAdmin() {
   const { tasks, addTask, updateTask, deleteTask } = useQuoteStore();
@@ -14,6 +15,8 @@ export function TasksAdmin() {
   const [sortKey, setSortKey] = useState<string | null>(null);
   const [sortDirection, setSortDirection] = useState<SortDirection>(null);
   const { sortItems } = useSorting(tasks);
+
+  const csiOptions = getCSICodeOptions();
 
   const handleAddTask = () => {
     addTask({
@@ -26,6 +29,7 @@ export function TasksAdmin() {
       roleId: 'r1',
       unitRate: 50,
       linkedMaterials: [],
+      csiCode: '09 60 00',
     });
   };
 
@@ -44,6 +48,7 @@ export function TasksAdmin() {
   };
 
   const sortedTasks = sortItems(sortKey, sortDirection, {
+    csiCode: (t) => t.csiCode || getCSICodeFromCategory(t.category),
     name: (t) => t.name,
     category: (t) => t.category,
     unitType: (t) => t.unitType,
@@ -51,7 +56,8 @@ export function TasksAdmin() {
     rate: (t) => t.pricingMode === 'unit_rate' ? t.unitRate : t.timePerUnit,
   }).filter(t =>
     t.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    t.category.toLowerCase().includes(searchQuery.toLowerCase())
+    t.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (t.csiCode || '').toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   return (
@@ -79,6 +85,7 @@ export function TasksAdmin() {
         <table className="w-full text-sm">
           <thead className="sticky top-0 bg-muted z-10">
             <tr>
+              <SortableHeader label="CSI Code" sortKey="csiCode" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
               <SortableHeader label="Task Name" sortKey="name" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
               <SortableHeader label="Category" sortKey="category" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
               <SortableHeader label="Unit" sortKey="unitType" currentSortKey={sortKey} currentDirection={sortDirection} onSort={handleSort} />
@@ -90,6 +97,23 @@ export function TasksAdmin() {
           <tbody className="bg-card">
             {sortedTasks.map((t) => (
               <tr key={t.id} className="border-t border-border">
+                <td className="p-2">
+                  <Select
+                    value={t.csiCode || getCSICodeFromCategory(t.category)}
+                    onValueChange={(v) => updateTask(t.id, 'csiCode', v)}
+                  >
+                    <SelectTrigger className="h-8 text-xs w-28">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-80">
+                      {csiOptions.map(opt => (
+                        <SelectItem key={opt.value} value={opt.value} className="text-xs">
+                          {opt.value.substring(0, 5)}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </td>
                 <td className="p-2">
                   <Input
                     value={t.name}

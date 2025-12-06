@@ -54,6 +54,7 @@ export interface Material {
   isActive: boolean;
   purchaseUnit: string;
   coveragePerPack: number;
+  csiCode?: string;  // CSI Master Format code (e.g., "09 60 00" for Flooring)
 }
 
 export interface Role {
@@ -74,6 +75,7 @@ export interface Task {
   roleId: string;
   unitRate: number;
   linkedMaterials: string[];
+  csiCode?: string;  // CSI Master Format code (e.g., "09 60 00" for Flooring)
 }
 
 export type QuoteTypeId = string;
@@ -97,6 +99,7 @@ export interface LineItem {
   roomName: string;
   roomId: string;
   category?: string;
+  csiCode?: string;  // CSI Master Format code for quote organization
   quantity: number;
   unit: string;
   labourHours: number;
