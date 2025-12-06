@@ -1,4 +1,4 @@
-import { Package, Users, ClipboardList, Building2 } from 'lucide-react';
+import { Package, Users, ClipboardList, Building2, ShieldCheck } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useQuoteStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
@@ -6,6 +6,7 @@ import { MaterialsAdmin } from './MaterialsAdmin';
 import { RolesAdmin } from './RolesAdmin';
 import { TasksAdmin } from './TasksAdmin';
 import { CompanyAdmin } from './CompanyAdmin';
+import { CSIValidationAdmin } from './CSIValidationAdmin';
 
 export function AdminPanel() {
   const { currentAdminTab, setCurrentAdminTab } = useQuoteStore();
@@ -15,6 +16,7 @@ export function AdminPanel() {
     { id: 'roles' as const, label: 'Labour Roles', icon: Users },
     { id: 'tasks' as const, label: 'Tasks', icon: ClipboardList },
     { id: 'company' as const, label: 'Company', icon: Building2 },
+    { id: 'validation' as const, label: 'CSI Validation', icon: ShieldCheck },
   ];
 
   return (
@@ -44,6 +46,7 @@ export function AdminPanel() {
       {currentAdminTab === 'roles' && <RolesAdmin />}
       {currentAdminTab === 'tasks' && <TasksAdmin />}
       {currentAdminTab === 'company' && <CompanyAdmin />}
+      {currentAdminTab === 'validation' && <CSIValidationAdmin />}
     </div>
   );
 }

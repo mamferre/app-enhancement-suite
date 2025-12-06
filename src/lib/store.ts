@@ -24,7 +24,7 @@ interface QuoteStore {
   // UI State
   currentStep: number;
   currentView: 'estimator' | 'admin' | 'dashboard' | 'analytics';
-  currentAdminTab: 'materials' | 'roles' | 'tasks' | 'company';
+  currentAdminTab: 'materials' | 'roles' | 'tasks' | 'company' | 'validation';
   
   // Quote State
   selectedClient: Client | null;
@@ -37,7 +37,7 @@ interface QuoteStore {
   // Actions
   setCurrentStep: (step: number) => void;
   setCurrentView: (view: 'estimator' | 'admin' | 'dashboard' | 'analytics') => void;
-  setCurrentAdminTab: (tab: 'materials' | 'roles' | 'tasks' | 'company') => void;
+  setCurrentAdminTab: (tab: 'materials' | 'roles' | 'tasks' | 'company' | 'validation') => void;
   
   // Client actions
   addClient: (client: Omit<Client, 'id' | 'createdAt'>) => Client;
