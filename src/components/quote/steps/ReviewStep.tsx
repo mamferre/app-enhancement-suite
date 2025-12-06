@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ChevronRight, ChevronLeft, Save, X, RefreshCw, Home, Wrench, Layers, List } from 'lucide-react';
+import { ChevronRight, ChevronLeft, Save, X, RefreshCw, Home, Wrench, Layers, List, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -103,6 +103,7 @@ export function ReviewStep() {
         <div className="flex flex-wrap gap-1 bg-muted p-1 rounded-lg">
           {GROUPING_OPTIONS.map((option) => {
             const icons: Record<GroupingMode, React.ReactNode> = {
+              phase: <Clock className="w-3.5 h-3.5" />,
               room: <Home className="w-3.5 h-3.5" />,
               type: <Wrench className="w-3.5 h-3.5" />,
               csi: <Layers className="w-3.5 h-3.5" />,

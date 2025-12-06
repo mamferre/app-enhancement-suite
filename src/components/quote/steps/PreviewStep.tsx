@@ -1,5 +1,5 @@
 import React, { useState, useRef, useMemo } from 'react';
-import { ChevronLeft, Printer, Download, Copy, Edit2, Check, X, Image as ImageIcon, Home, Wrench, Layers, List } from 'lucide-react';
+import { ChevronLeft, Printer, Download, Copy, Edit2, Check, X, Image as ImageIcon, Home, Wrench, Layers, List, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -7,6 +7,7 @@ import { useQuoteStore, calculateTotals, formatCurrency } from '@/lib/store';
 import { QUOTE_TYPES } from '@/lib/constants';
 import { toast } from 'sonner';
 import { GroupingMode, GROUPING_OPTIONS, groupLineItems } from '@/lib/quoteGrouping';
+import { getTradeMethodology, getProjectInclusions, getProjectExclusions } from '@/lib/scopeMethodology';
 
 export function PreviewStep() {
   const { 
@@ -44,6 +45,24 @@ export function PreviewStep() {
     }
     return desc;
   };
+
+  // Generate detailed methodology for scope of works
+  const detailedScope = useMemo(() => {
+    const methodologies = selectedQuoteTypes
+      .map(cat => getTradeMethodology(cat))
+      .filter(m => m !== undefined);
+    
+    if (methodologies.length === 0) {
+      return 'Works to be carried out in accordance with current building regulations and industry best practices.';
+    }
+
+    return methodologies.map(m => 
+      `${m.title}: ${m.methodology}`
+    ).join('\n\n');
+  }, [selectedQuoteTypes]);
+
+  const inclusions = useMemo(() => getProjectInclusions(selectedQuoteTypes), [selectedQuoteTypes]);
+  const exclusions = useMemo(() => getProjectExclusions(selectedQuoteTypes), [selectedQuoteTypes]);
 
   const scopeDescriptions: Record<string, string> = {
     flooring: 'supply and installation of new flooring',
@@ -232,6 +251,7 @@ export function PreviewStep() {
           <div className="flex flex-wrap gap-1 bg-background/50 p-1 rounded-lg">
             {GROUPING_OPTIONS.map((option) => {
               const icons: Record<GroupingMode, React.ReactNode> = {
+                phase: <Clock className="w-3 h-3" />,
                 room: <Home className="w-3 h-3" />,
                 type: <Wrench className="w-3 h-3" />,
                 csi: <Layers className="w-3 h-3" />,
@@ -326,21 +346,58 @@ export function PreviewStep() {
         </div>
 
         {/* Scope Description */}
-        <div className="bg-accent/50 border-l-4 border-primary rounded-r-lg p-4 mb-8">
+        <div className="bg-accent/50 border-l-4 border-primary rounded-r-lg p-4 mb-6">
           <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-2">Scope of Works</p>
-          <p className="text-foreground">
+          <p className="text-foreground text-sm leading-relaxed whitespace-pre-line">
             <EditableText 
               fieldId="scopeDescription" 
-              value={`This quotation covers ${workDescription} at the above property. All works to be carried out to a high standard using quality materials.`}
+              value={detailedScope}
               multiline
             />
           </p>
         </div>
 
+        {/* Inclusions & Exclusions */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+          <div className="bg-success/10 border border-success/20 rounded-lg p-4">
+            <p className="text-xs font-bold text-success uppercase tracking-wider mb-2">Inclusions</p>
+            <ul className="text-sm text-foreground space-y-1">
+              {inclusions.slice(0, 8).map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="text-success mt-0.5">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+              {inclusions.length > 8 && (
+                <li className="text-muted-foreground text-xs">+ {inclusions.length - 8} more items</li>
+              )}
+            </ul>
+          </div>
+          <div className="bg-destructive/10 border border-destructive/20 rounded-lg p-4">
+            <p className="text-xs font-bold text-destructive uppercase tracking-wider mb-2">Exclusions</p>
+            <ul className="text-sm text-foreground space-y-1">
+              {exclusions.slice(0, 6).map((item, idx) => (
+                <li key={idx} className="flex items-start gap-2">
+                  <span className="text-destructive mt-0.5">✗</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+              {exclusions.length > 6 && (
+                <li className="text-muted-foreground text-xs">+ {exclusions.length - 6} more items</li>
+              )}
+            </ul>
+          </div>
+        </div>
+
         {/* Items Table - Organized by Selected Grouping */}
         <div className="mb-8">
           <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider mb-4">
-            Schedule of Works {groupingMode === 'csi' ? '(CSI Format)' : groupingMode === 'room' ? '(By Location)' : groupingMode === 'type' ? '(By Trade)' : ''}
+            Schedule of Works {
+              groupingMode === 'phase' ? '(By Construction Phase)' :
+              groupingMode === 'csi' ? '(CSI Format)' : 
+              groupingMode === 'room' ? '(By Location)' : 
+              groupingMode === 'type' ? '(By Trade)' : ''
+            }
           </p>
           
           {groupedItems.map((group) => (
@@ -353,7 +410,12 @@ export function PreviewStep() {
                       {groupingMode === 'csi' && (
                         <span className="font-mono text-sm font-bold text-primary">Division {group.key}</span>
                       )}
-                      <span className="font-semibold text-foreground">{group.sublabel || group.label}</span>
+                      {groupingMode === 'phase' && (
+                        <span className="font-mono text-sm font-bold text-primary">{group.label.split(':')[0]}</span>
+                      )}
+                      <span className="font-semibold text-foreground">
+                        {groupingMode === 'phase' ? group.sublabel : (group.sublabel || group.label)}
+                      </span>
                     </div>
                     <span className="font-semibold text-foreground">{formatCurrency(group.total)}</span>
                   </div>
