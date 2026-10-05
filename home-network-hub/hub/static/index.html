@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f1115">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Home Network Hub</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Login -->
+  <section id="login" class="login" hidden>
+    <form id="login-form" class="login-card">
+      <img src="icon.svg" alt="" width="56" height="56">
+      <h1>Home Network Hub</h1>
+      <p class="muted">Enter the dashboard password shown when the hub first started.</p>
+      <input id="login-password" type="password" autocomplete="current-password" placeholder="Password" required>
+      <button type="submit" class="btn primary">Unlock</button>
+      <p id="login-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <div id="app" hidden>
+    <header class="topbar">
+      <div class="title">
+        <h1>Home Network</h1>
+        <p id="summary" class="muted">Loading…</p>
+      </div>
+      <button id="scan-btn" class="btn primary" type="button">Scan</button>
+      <button id="settings-btn" class="icon-btn" type="button" aria-label="Settings">⚙</button>
+    </header>
+    <div id="scan-progress" class="progress" hidden><div></div></div>
+    <p id="banner" class="banner" hidden></p>
+
+    <nav class="toolbar">
+      <input id="search" type="search" placeholder="Search name, IP, MAC…" aria-label="Search devices">
+      <div class="seg" role="tablist" aria-label="Filter">
+        <button data-filter="computers" class="on" type="button">Computers</button>
+        <button data-filter="online" type="button">Online</button>
+        <button data-filter="all" type="button">All</button>
+      </div>
+      <div class="seg" role="tablist" aria-label="View">
+        <button data-view="list" class="on" type="button">List</button>
+        <button data-view="map" type="button">Map</button>
+      </div>
+    </nav>
+
+    <main>
+      <div id="list" class="grid"></div>
+      <div id="map" class="map" hidden></div>
+      <p id="empty" class="empty" hidden>No devices match. Tap <b>Scan</b> to look again.</p>
+    </main>
+  </div>
+
+  <!-- Edit device -->
+  <dialog id="edit-dialog">
+    <form method="dialog" id="edit-form">
+      <h2 id="edit-title">Edit device</h2>
+      <label>Nickname <input name="nickname" maxlength="60" placeholder="e.g. Office PC"></label>
+      <label>Type
+        <select name="kind_override">
+          <option value="">Auto-detect</option>
+          <option value="windows">Windows PC</option>
+          <option value="mac">Mac</option>
+          <option value="linux">Linux</option>
+          <option value="server">Server / NAS</option>
+          <option value="phone">Phone / tablet</option>
+          <option value="printer">Printer</option>
+          <option value="router">Router / network</option>
+          <option value="appliance">Smart device / appliance</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </label>
+      <label>SSH username <input name="ssh_user" maxlength="60" autocapitalize="off" autocomplete="off"></label>
+      <label>Notes <textarea name="notes" rows="3" maxlength="200"></textarea></label>
+      <label class="check"><input type="checkbox" name="favorite"> Pin to top</label>
+      <label class="check"><input type="checkbox" name="hidden"> Hide this device</label>
+      <dl id="edit-details" class="details"></dl>
+      <div class="actions">
+        <button value="cancel" class="btn" type="submit" formnovalidate>Cancel</button>
+        <button value="save" class="btn primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Settings -->
+  <dialog id="settings-dialog">
+    <form method="dialog" id="settings-form">
+      <h2>Settings</h2>
+      <h3>Network scan</h3>
+      <label>Subnet <input name="cidr" placeholder="auto" autocapitalize="off"></label>
+      <p class="muted small" id="detected-cidr"></p>
+      <label>Rescan every (minutes) <input name="scan_interval_min" type="number" min="1" max="1440"></label>
+      <h3>Guacamole (view &amp; control in the browser)</h3>
+      <label>URL <input name="guac_url" placeholder="http://192.168.1.10:8080/guacamole" autocapitalize="off"></label>
+      <label>Admin username <input name="guac_username" autocapitalize="off" autocomplete="off"></label>
+      <label>Admin password <input name="guac_password" type="password" autocomplete="new-password"></label>
+      <p class="muted small" id="guac-pw-note"></p>
+      <p id="settings-msg" class="small" role="status"></p>
+      <div class="actions wrap">
+        <button id="logout-btn" class="btn" type="button">Log out</button>
+        <button id="guac-sync-btn" class="btn" type="button">Sync Guacamole</button>
+        <button value="cancel" class="btn" type="submit" formnovalidate>Close</button>
+        <button value="save" class="btn primary" type="submit">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

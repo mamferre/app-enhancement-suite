@@ -1,0 +1,36 @@
+# Apache Guacamole: view and control RDP / VNC / SSH computers from any browser.
+# Run `python setup.py` in this folder instead of starting this file by hand;
+# it creates the database schema and the .env file this compose file needs.
+services:
+  guacd:
+    image: guacamole/guacd:1.5.5
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: guacamole_db
+      POSTGRES_USER: guacamole_user
+      POSTGRES_PASSWORD: ${GUAC_DB_PASSWORD:?run setup.py first}
+    volumes:
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+      - guac-db:/var/lib/postgresql/data
+
+  guacamole:
+    image: guacamole/guacamole:1.5.5
+    restart: unless-stopped
+    depends_on:
+      - guacd
+      - postgres
+    environment:
+      GUACD_HOSTNAME: guacd
+      POSTGRESQL_HOSTNAME: postgres
+      POSTGRESQL_DATABASE: guacamole_db
+      POSTGRESQL_USER: guacamole_user
+      POSTGRESQL_PASSWORD: ${GUAC_DB_PASSWORD:?run setup.py first}
+    ports:
+      - "${GUAC_PORT:-8080}:8080"
+
+volumes:
+  guac-db:
